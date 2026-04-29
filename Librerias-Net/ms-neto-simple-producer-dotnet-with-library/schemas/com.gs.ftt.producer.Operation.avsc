@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "Operation",
+  "namespace": "com.gs.ftt.producer",
+  "fields": [
+    {
+      "name": "properties",
+      "type": "string"
+    }
+  ]
+}

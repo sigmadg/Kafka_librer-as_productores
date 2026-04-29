@@ -1,0 +1,6 @@
+global-consumer.security-topic={{ keys_topic }}
+global-consumer.task-key-application-id={{ consumer_keys_table_group }}
+logging.level.com.gs.ftt.cipher.common.FieldAccessUtil=OFF
+{{#global-parameters}}
+global-consumer.{{property-name}}={{property-value}}
+{{/global-parameters}}

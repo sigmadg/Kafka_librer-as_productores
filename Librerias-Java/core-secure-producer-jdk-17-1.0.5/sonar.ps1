@@ -1,0 +1,1 @@
+ sonar-scanner.bat -D"sonar.projectKey=library-core-secure-producer" -D"sonar.sources=." -D"sonar.host.url=http://10.57.113.51:9000" -D"sonar.login=${ENV:SONAR_LOGIN}" -D"sonar.java.binaries=./target" -D"sonar.coverage.exclusions=src/**/test/**"  -D"sonar.exclusions=**/test/**" -D"sonar.java.libraries=E:/Users/1048502/.m2/repository/**/**/*.jar" -D"sonar.branch.name=jdk-17-sb-2"

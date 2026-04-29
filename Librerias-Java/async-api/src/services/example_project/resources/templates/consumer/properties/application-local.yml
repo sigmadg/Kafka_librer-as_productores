@@ -1,0 +1,9 @@
+global-consumer:
+    bootstrap-servers:
+        - ${BOOTSTRAP_SERVER:localhost:9092}
+    ssl-truststore-location: ${TRUST_STORE_LOCATION:}
+    ssl-truststore-password: ${TRUST_STORE_PASSWORD:}
+    ssl-keystore-location: ${KEY_STORE_LOCATION:}
+    ssl-keystore-password: ${KEY_STORE_PASSWORD:}
+    ssl-key-password: ${KEY_PASSWORD:}
+    security-protocol: ${SECURITY_PROTOCOL:}

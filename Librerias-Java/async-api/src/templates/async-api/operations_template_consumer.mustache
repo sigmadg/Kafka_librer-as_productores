@@ -1,0 +1,18 @@
+  {{#topics}}
+  {{#actions}}
+  {{topic_full_name}}.{{label}}:
+    action: {{method}}
+    channel:
+      $ref: '#/channels/{{topic_full_name}}'
+    messages:
+    - $ref: '#/channels/{{topic_full_name}}/messages/{{label}}.message'
+    {{^isConsumer}}
+    traits: []
+    {{/isConsumer}}
+    {{^isProducer}}
+    traits:
+    - $ref: '#/components/operationTraits/kafka-base-Traits'
+    {{/isProducer}}
+  {{/actions}}
+  {{/topics}}
+

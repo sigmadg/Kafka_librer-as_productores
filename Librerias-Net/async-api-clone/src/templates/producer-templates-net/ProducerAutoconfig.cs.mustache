@@ -1,0 +1,36 @@
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+{{#has_coresecureproducer}}
+using Gs.Ftt.Producer.Configuration;
+{{/has_coresecureproducer}}
+
+namespace {{ package }}.Autoconfig;
+
+/// <summary>
+/// Autoconfiguration class for {{ unidad_negocio }}-{{ dominio }} producer.
+/// </summary>
+public static class {{ autoconfig_class_name }}
+{
+    /// <summary>
+    /// Adds secure producer services to the service collection.
+    /// </summary>
+    /// <param name="services">The service collection.</param>
+    /// <param name="configuration">The configuration.</param>
+    /// <returns>The service collection for chaining.</returns>
+    public static IServiceCollection Add{{ unidad_negocio }}{{ dominio }}Producer(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        // Add secure producer services
+        {{#has_coresecureproducer}}
+        services.AddSecureProducer(configuration);
+        {{/has_coresecureproducer}}
+        {{^has_coresecureproducer}}
+        // Note: CoreSecureProducer reference not found. AddSecureProducer is not available.
+        // Please add a reference to CoreSecureProducer or implement producer configuration manually.
+        {{/has_coresecureproducer}}
+        
+        return services;
+    }
+}
+

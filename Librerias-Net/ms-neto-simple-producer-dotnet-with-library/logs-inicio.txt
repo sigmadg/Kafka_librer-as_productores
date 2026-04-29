@@ -1,0 +1,106 @@
+Compilando...
+info: Gs.Ftt.Producer.Configuration.ConfigReader[0]
+      Loaded 1 producer configuration(s): demo-add
+info: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Starting secure producer autoconfiguration
+info: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Found 1 producer(s) to register: demo-add
+info: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Attempting to register producer: demo-add
+dbug: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Loading types for producer demo-add: KeyClass=System.String, ValueClass=com.gs.demo.test.v1.model.demo.add.DemoAdd
+dbug: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Attempting to load type: System.String
+dbug: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Type found via Type.GetType: System.String
+dbug: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Attempting to load type: com.gs.demo.test.v1.model.demo.add.DemoAdd
+dbug: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Searching in 109 loaded assemblies
+info: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Type found in loaded assembly LibraryProducerdemotest, Version=0.0.1.0, Culture=neutral, PublicKeyToken=null: com.gs.demo.test.v1.model.demo.add.DemoAdd
+dbug: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Loaded types: KeyType=System.String, ValueType=com.gs.demo.test.v1.model.demo.add.DemoAdd
+warn: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Avro type com.gs.demo.test.v1.model.demo.add.DemoAdd detected but no Avro serializer configured. Using JSON serializer as fallback. For production, configure an Avro serializer in ValueSerializerClass.
+warn: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      BootstrapServers is empty for producer demo-add. Inheriting from global config.
+fail: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Error configuring secure producer bean demo-add: BootstrapServers is not configured for producer demo-add and cannot be inherited from global config
+      Gs.Ftt.Producer.Exceptions.SecureProducerConfigException: BootstrapServers is not configured for producer demo-add and cannot be inherited from global config
+         at Gs.Ftt.Producer.Configuration.SecureProducerHostedService.RegisterProducer(String beanName) in /home/sigmadg/Documentos/librerias/Librerias-Net/coresecureproducer/CoreSecureProducer/Gs/Ftt/Producer/Configuration/SecureProducerConfiguration.cs:line 184
+         at Gs.Ftt.Producer.Configuration.SecureProducerHostedService.StartAsync(CancellationToken cancellationToken) in /home/sigmadg/Documentos/librerias/Librerias-Net/coresecureproducer/CoreSecureProducer/Gs/Ftt/Producer/Configuration/SecureProducerConfiguration.cs:line 93
+fail: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Stack trace:    at Gs.Ftt.Producer.Configuration.SecureProducerHostedService.RegisterProducer(String beanName) in /home/sigmadg/Documentos/librerias/Librerias-Net/coresecureproducer/CoreSecureProducer/Gs/Ftt/Producer/Configuration/SecureProducerConfiguration.cs:line 184
+         at Gs.Ftt.Producer.Configuration.SecureProducerHostedService.StartAsync(CancellationToken cancellationToken) in /home/sigmadg/Documentos/librerias/Librerias-Net/coresecureproducer/CoreSecureProducer/Gs/Ftt/Producer/Configuration/SecureProducerConfiguration.cs:line 93
+info: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Total registered producers: 0 - 
+info: Gs.Ftt.Producer.Configuration.TaskKeyUpdater[0]
+      Subscribed to security topic: TP-SEGURIDAD-V1-LLAVES-ADD
+info: Gs.Ftt.Producer.Configuration.SecureProducerHostedService[0]
+      Started key updater task
+fail: Gs.Ftt.Producer.Configuration.TaskKeyUpdater[0]
+      Error in key updater task
+      Confluent.Kafka.ConsumeException: Subscribed topic not available: TP-SEGURIDAD-V1-LLAVES-ADD: Broker: Unknown topic or partition
+         at Confluent.Kafka.Consumer`2.Consume(Int32 millisecondsTimeout)
+         at Confluent.Kafka.Consumer`2.Consume(TimeSpan timeout)
+         at Gs.Ftt.Producer.Configuration.TaskKeyUpdater.InitialConfig() in /home/sigmadg/Documentos/librerias/Librerias-Net/coresecureproducer/CoreSecureProducer/Gs/Ftt/Producer/Configuration/TaskKeyUpdater.cs:line 103
+         at Gs.Ftt.Producer.Configuration.TaskKeyUpdater.Run(CancellationToken cancellationToken) in /home/sigmadg/Documentos/librerias/Librerias-Net/coresecureproducer/CoreSecureProducer/Gs/Ftt/Producer/Configuration/TaskKeyUpdater.cs:line 73
+fail: Microsoft.Extensions.Hosting.Internal.Host[11]
+      Hosting failed to start
+      System.IO.IOException: Failed to bind to address http://127.0.0.1:8090: address already in use.
+       ---> Microsoft.AspNetCore.Connections.AddressInUseException: Address already in use
+       ---> System.Net.Sockets.SocketException (98): Address already in use
+         at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+         at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+         at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+         at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+         --- End of inner exception stack trace ---
+         at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+         at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+         --- End of inner exception stack trace ---
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindAsync(ListenOptions[] listenOptions, AddressBindContext context, Func`2 useHttps, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+         at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__15_1(IHostedService service, CancellationToken token)
+         at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+Unhandled exception. System.IO.IOException: Failed to bind to address http://127.0.0.1:8090: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Address already in use
+ ---> System.Net.Sockets.SocketException (98): Address already in use
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindAsync(ListenOptions[] listenOptions, AddressBindContext context, Func`2 useHttps, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__15_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(IHost host)
+   at Program.<Main>$(String[] args) in /home/sigmadg/Documentos/librerias/Librerias-Net/ms-neto-simple-producer-dotnet-with-library/Program.cs:line 54
+
+
+

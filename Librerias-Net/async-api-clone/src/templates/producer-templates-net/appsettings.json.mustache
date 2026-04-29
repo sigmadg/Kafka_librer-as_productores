@@ -1,0 +1,39 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "GlobalProducer": {
+    "Enabled": true,
+    "ConsumerKeysEnabled": true,
+    "WaitKeyUpdater": false,
+    "GroupId": "{{ group-id }}",
+    "SecurityTopic": "{{ keys_topic }}",
+    "ClientId": "{{ client_id }}",
+    "ProducerProperties": {
+      "BootstrapServers": ["localhost:9092"]
+    }{{#global-parameters}},
+    "{{property-name}}": "{{property-value}}"{{/global-parameters}},
+    "window-size": "10",
+    "threshold": "1",
+    "permitted-half-open-state": "1",
+    "minimum-number-of-calls": "1",
+    "open-state-duration": "60000",
+    "handler-class": "com.gs.ftt.producer.utils.LoggingHandler",
+    "initial-pool-size": "300",
+    "max-pool-size": "1000",
+    "queue-size": "300"{{#secure}},
+    "secure": {{secure}}{{/secure}},
+    "Beans": {},
+    "Logging": {
+      "LogLevel": {
+        "Default": "Information",
+        "Gs.Ftt.Producer": "Debug"
+      }
+    }
+  }
+}
+

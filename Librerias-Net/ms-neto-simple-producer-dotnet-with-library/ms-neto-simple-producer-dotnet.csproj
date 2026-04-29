@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Confluent.Kafka" Version="2.5.3" />
+    <PackageReference Include="Gs.Ftt.Library.Producer.demo.test" Version="0.0.1" />
+    <PackageReference Include="Gs.Ftt.Library.Producer.neto.prueba" Version="0.0.1" />
+    <PackageReference Include="Gs.Ftt.Library.Producer.sergio.prueba" Version="0.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="8.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <!-- Referencia a la librería generada por async-api-clone -->
+    <ProjectReference Include="../async-api-clone/output/library-producer-demo-test/LibraryProducerdemotest.csproj" />
+    <ProjectReference Include="../async-api-clone/output/library-producer-neto-prueba/LibraryProducernetoprueba.csproj" />
+    <ProjectReference Include="../async-api-clone/output/library-producer-azteca-prueba/LibraryProduceraztecaprueba.csproj" />
+    <ProjectReference Include="../async-api-clone/output/library-producer-italika-prueba/LibraryProduceritalikaprueba.csproj" />
+    <ProjectReference Include="../async-api-clone/output/library-producer-sergio-prueba/LibraryProducersergioprueba.csproj" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <!-- Excluir archivos fuente del installer y del ZIP extraído -->
+    <!-- Estos archivos ya están compilados en el paquete NuGet o ProjectReference -->
+    <Compile Remove="src/**/*.cs" />
+    <Compile Remove="installer-demo-test/src/**/*.cs" />
+    <Compile Remove="installer-neto-prueba/src/**/*.cs" />
+    <Compile Remove="installer-sergio-prueba/src/**/*.cs" />
+    <Compile Remove="library-producer-sergio-prueba/src/**/*.cs" />
+    <Compile Remove="kafka-consumer/**/*.cs" />
+    <Compile Remove="test-consumer/**/*.cs" />
+    <Content Remove="src/**/*" />
+    <Content Remove="installer-demo-test/src/**/*" />
+    <Content Remove="installer-neto-prueba/src/**/*" />
+    <Content Remove="installer-sergio-prueba/src/**/*" />
+    <Content Remove="library-producer-sergio-prueba/src/**/*" />
+    <Content Remove="kafka-consumer/**/*" />
+    <Content Remove="test-consumer/**/*" />
+    <!-- También excluir como None para asegurar que no se incluyan -->
+    <None Remove="installer-sergio-prueba/**/*" />
+    <None Remove="library-producer-sergio-prueba/**/*" />
+  </ItemGroup>
+
+  <!-- Copiar DLLs de las librerías referenciadas al directorio de salida -->
+  <!-- Este Target copia automáticamente todas las librerías generadas que existen -->
+  <Target Name="CopyProducerLibraries" AfterTargets="Build">
+    <ItemGroup>
+      <!-- Buscar todas las librerías generadas en async-api-clone/output -->
+      <!-- Patrón: library-producer-*/bin/$(Configuration)/net8.0/LibraryProducer*.dll -->
+      <ProducerLibraryDirs Include="../async-api-clone/output/library-producer-*/bin/$(Configuration)/net8.0/LibraryProducer*.dll" />
+    </ItemGroup>
+    <Message Text="🔍 Buscando librerías en: ../async-api-clone/output/library-producer-*/bin/$(Configuration)/net8.0/LibraryProducer*.dll" />
+    <Copy SourceFiles="@(ProducerLibraryDirs)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+    <Message Text="✅ Copied producer library: %(ProducerLibraryDirs.Filename)%(ProducerLibraryDirs.Extension)" Condition="'%(ProducerLibraryDirs.Filename)' != ''" />
+  </Target>
+
+</Project>
+

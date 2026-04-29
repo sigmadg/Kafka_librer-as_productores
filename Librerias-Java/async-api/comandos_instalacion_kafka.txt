@@ -1,0 +1,111 @@
+==========================================
+  COMANDOS PARA INSTALAR KAFKA
+==========================================
+
+OPCIÓN 1: Usar el script automatizado
+--------------------------------------
+./instalar_kafka.sh
+
+
+OPCIÓN 2: Instalación manual paso a paso
+----------------------------------------
+
+1. Extraer el archivo:
+   tar -xzf kafka_2.13-4.1.1.tgz -C ~/kafka
+
+2. Verificar la extracción:
+   ls -la ~/kafka/kafka_2.13-4.1.1/
+
+3. Configurar variables de entorno (temporal):
+   export KAFKA_HOME=~/kafka/kafka_2.13-4.1.1
+   export PATH=$PATH:$KAFKA_HOME/bin
+
+4. Configurar variables de entorno (permanente):
+   echo 'export KAFKA_HOME=~/kafka/kafka_2.13-4.1.1' >> ~/.bashrc
+   echo 'export PATH=$PATH:$KAFKA_HOME/bin' >> ~/.bashrc
+   source ~/.bashrc
+
+5. Verificar la instalación:
+   kafka-topics.sh --version
+   kafka-server-start.sh --version
+
+
+OPCIÓN 3: Instalación en ubicación personalizada
+-------------------------------------------------
+
+# Cambiar INSTALL_DIR en el script o ejecutar:
+INSTALL_DIR=/opt/kafka
+mkdir -p $INSTALL_DIR
+tar -xzf kafka_2.13-4.1.1.tgz -C $INSTALL_DIR
+export KAFKA_HOME=$INSTALL_DIR/kafka_2.13-4.1.1
+export PATH=$PATH:$KAFKA_HOME/bin
+
+
+COMANDOS ÚTILES DESPUÉS DE LA INSTALACIÓN
+------------------------------------------
+
+1. Iniciar Zookeeper:
+   $KAFKA_HOME/bin/zookeeper-server-start.sh $KAFKA_HOME/config/zookeeper.properties
+
+2. Iniciar Kafka (en otra terminal):
+   $KAFKA_HOME/bin/kafka-server-start.sh $KAFKA_HOME/config/server.properties
+
+3. Crear un topic:
+   $KAFKA_HOME/bin/kafka-topics.sh --create --topic test-topic --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+
+4. Listar topics:
+   $KAFKA_HOME/bin/kafka-topics.sh --list --bootstrap-server localhost:9092
+
+5. Enviar mensajes (producer):
+   $KAFKA_HOME/bin/kafka-console-producer.sh --topic test-topic --bootstrap-server localhost:9092
+
+6. Recibir mensajes (consumer):
+   $KAFKA_HOME/bin/kafka-console-consumer.sh --topic test-topic --from-beginning --bootstrap-server localhost:9092
+
+7. Detener Kafka:
+   $KAFKA_HOME/bin/kafka-server-stop.sh
+
+8. Detener Zookeeper:
+   $KAFKA_HOME/bin/zookeeper-server-stop.sh
+
+
+VERIFICACIÓN DE LA INSTALACIÓN
+-------------------------------
+
+# Verificar que los binarios existen:
+ls -la $KAFKA_HOME/bin/kafka-*
+
+# Verificar versión:
+$KAFKA_HOME/bin/kafka-topics.sh --version
+
+# Verificar configuración:
+cat $KAFKA_HOME/config/server.properties | grep -E "broker.id|listeners|log.dirs"
+
+
+NOTAS IMPORTANTES
+------------------
+
+- Kafka requiere Java 8 o superior
+- Zookeeper debe iniciarse antes que Kafka
+- Por defecto, Zookeeper usa el puerto 2181
+- Por defecto, Kafka usa el puerto 9092
+- Los logs de Kafka se guardan en /tmp/kafka-logs (por defecto)
+- Los logs de Zookeeper se guardan en /tmp/zookeeper (por defecto)
+
+
+SOLUCIÓN DE PROBLEMAS
+---------------------
+
+1. Error "JAVA_HOME is not set":
+   export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+   export PATH=$PATH:$JAVA_HOME/bin
+
+2. Error "Address already in use":
+   - Verificar si Kafka/Zookeeper ya está corriendo:
+     ps aux | grep kafka
+     ps aux | grep zookeeper
+   - Detener procesos existentes o cambiar los puertos en la configuración
+
+3. Error de permisos:
+   chmod +x $KAFKA_HOME/bin/*.sh
+

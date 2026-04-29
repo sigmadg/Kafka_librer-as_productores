@@ -1,0 +1,10 @@
+{{#beans}}
+secure-consumer.{{ bean_name }}.group-id={{ consumer_group_id }}
+secure-consumer.{{ bean_name }}.offset=earliest
+secure-consumer.{{ bean_name }}.topic={{ topic }}
+secure-consumer.{{ bean_name }}.algorithm={{ algorithm }}
+secure-consumer.{{ bean_name }}.value-class={{ value_class }}
+{{#bean-parameters}}
+secure-consumer.{{ bean_name }}.{{property-name}}={{property-value}}
+{{/bean-parameters}}
+{{/beans}}

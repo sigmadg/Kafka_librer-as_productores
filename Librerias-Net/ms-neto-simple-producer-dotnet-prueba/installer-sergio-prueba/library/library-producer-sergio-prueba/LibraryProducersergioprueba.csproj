@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Version>0.0.1</Version>
+    <Authors>GS FTT</Authors>
+    <Company>GS FTT</Company>
+    <Product>Library Producer sergio prueba</Product>
+    <Description>Secure Kafka Producer library for sergio-prueba</Description>
+    <PackageId>Gs.Ftt.Library.Producer.sergio.prueba</PackageId>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Confluent.Kafka" Version="2.5.3" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="NetEscapades.Configuration.Yaml" Version="2.1.0" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+      <ProjectReference Include="../../../../coresecureproducer/CoreSecureProducer/CoreSecureProducer.csproj" Condition="Exists(&apos;../../../../coresecureproducer/CoreSecureProducer/CoreSecureProducer.csproj&apos;)" />
+      <ProjectReference Include="../../../../librarylogcommons/LibraryDataStreamingCommons/LibraryDataStreamingCommons.csproj" Condition="Exists(&apos;../../../../librarylogcommons/LibraryDataStreamingCommons/LibraryDataStreamingCommons.csproj&apos;)" />
+  </ItemGroup>
+</Project>

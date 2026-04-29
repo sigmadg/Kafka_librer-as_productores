@@ -1,0 +1,28 @@
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Gs.Ftt.Core.Secure.Consumer.Autoconfigure;
+
+namespace {{ package }}.Autoconfig;
+
+/// <summary>
+/// Autoconfiguration class for {{ unidad_negocio }}-{{ dominio }} consumer.
+/// </summary>
+public static class {{ autoconfig_class_name }}
+{
+    /// <summary>
+    /// Adds secure consumer services to the service collection.
+    /// </summary>
+    /// <param name="services">The service collection.</param>
+    /// <param name="configuration">The configuration.</param>
+    /// <returns>The service collection for chaining.</returns>
+    public static IServiceCollection Add{{ unidad_negocio }}{{ dominio }}Consumer(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        // Add secure consumer services
+        services.AddSecureConsumer(configuration);
+        
+        return services;
+    }
+}
+

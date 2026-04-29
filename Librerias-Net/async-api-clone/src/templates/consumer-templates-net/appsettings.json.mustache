@@ -1,0 +1,15 @@
+{
+  "GlobalConsumer": {
+    "SecurityTopic": "{{ keys_topic }}",
+    "TaskKeyApplicationId": "{{ consumer_keys_table_group }}",
+    "Logging": {
+      "LogLevel": {
+        "Default": "Information",
+        "Microsoft": "Warning",
+        "Microsoft.Hosting.Lifetime": "Information"
+      }
+    }{{#global-parameters}},
+    "{{property-name}}": "{{property-value}}"{{/global-parameters}}
+  }
+}
+

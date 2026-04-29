@@ -1,0 +1,32 @@
+{
+  "type": "record",
+  "name": "TransaccionAvro",
+  "namespace": "com.gs.ftt.streaming.common.model",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "fechaHora",
+      "type": "string"
+    },
+    {
+      "name": "nombre",
+      "type": "string"
+    },
+    {
+      "name": "accion",
+      "type": "string"
+    },
+    {
+      "name": "fechaInicioProceso",
+      "type": "string"
+    },
+    {
+      "name": "fechaFinProceso",
+      "type": "string"
+    }
+  ]
+}
+

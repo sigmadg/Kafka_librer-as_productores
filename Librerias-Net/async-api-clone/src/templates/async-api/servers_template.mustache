@@ -1,0 +1,47 @@
+servers:
+{{#environments}}
+  {{name}}:
+    host: {{host}}
+    protocol: {{name}}
+    protocolVersion: 3.0.0
+    description: {{description}}
+    security:
+       - $ref: '#/components/securitySchemes/{{securitySchema}}'
+    bindings:
+        kafka:
+            {{#isRegistry}}
+            {{#isGlue}}
+            schemaRegistryUrl: {{glueRegistryName}}
+            schemaRegistryVendor: {{schemaRegistry}}
+            {{/isGlue}}
+            {{#isConfluent}}
+            schemaRegistryUrl: {{hostSchemaRegistry}}
+            schemaRegistryVendor: {{schemaRegistry}}
+            {{/isConfluent}}
+            {{/isRegistry}}
+            x-partitions: {{partitions}}
+            x-replicas: {{replicas}}
+            {{#isJks}}
+            x-certificates-jks:
+              truststore:
+                path: "/path/to/truststore.jks"
+                password: "truststore-password"
+                description: {{translated_truststore_desc}}
+              keystore:
+                path: "/path/to/keystore.jks"
+                password: "keystore-password"
+                description: {{translated_keystore_desc}}
+            {{/isJks}}
+            {{#isPem}}
+            x-certificates-pem:
+              ca:
+                value: "contenido del archivo ca.pem"
+                description: {{translated_ca_desc}}
+              clientCert:
+                value: "contenido del archivo client.pem"
+                description: {{translated_clientCert_desc}}
+              clientKey:
+                value: "contenido del archivo client.key"
+                description: {{translated_clientKey_desc}}
+            {{/isPem}}
+ {{/environments}}

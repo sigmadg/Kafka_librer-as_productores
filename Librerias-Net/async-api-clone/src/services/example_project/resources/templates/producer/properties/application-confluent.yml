@@ -1,0 +1,6 @@
+global-producer:
+  bootstrap-servers: pkc-p11xm.us-east-1.aws.confluent.cloud:9092
+  sasl-jaas-config: org.apache.kafka.common.security.plain.PlainLoginModule required username='5EPIQQMTK77EYMMV' password='O4zqfx8QYFj1E3xo9yK7p68mnH+fyDsxap7WU6dyYGhaHpaWaHIJbDBPYgOb8DP0';
+  sasl-mechanism: PLAIN
+  security-protocol: SASL_SSL
+  sasl-client-callback-handler-class: org.apache.kafka.common.security.authenticator.SaslClientCallbackHandler

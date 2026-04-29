@@ -1,0 +1,16 @@
+folders:
+  default_curl_output: "E:/Desarrollos/coe-datastreaming/adaptadores"
+  default_installer_output: "E:/Desarrollos/coe-datastreaming/adaptadores"
+  default_example_output: "E:/Desarrollos/coe-datastreaming/adaptadores"
+  validator_templates: "./templates"
+kafka-config:
+  bootstrap.servers: localhost:9092  # Bootstrap servers de Confluent Cloud
+  security.protocol: 'PLAINTEXT'  # Protocolo de seguridad
+services:
+  microservice-schema-register:
+    host: http://localhost:8080
+    resource: /ut/avr/schema/infer/generar
+vault-profiles:
+#  - aws
+  - local
+secret_name: "my-very-secret-secret"

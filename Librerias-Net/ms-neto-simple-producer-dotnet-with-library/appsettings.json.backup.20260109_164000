@@ -1,0 +1,57 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning",
+      "ms_neto_simple_producer_dotnet": "Debug"
+    }
+  },
+  "AllowedHosts": "*",
+  "GlobalProducer": {
+    "Enabled": true,
+    "ConsumerKeysEnabled": true,
+    "WaitKeyUpdater": false,
+    "GroupId": "gr-demo-test-producer-keys-task",
+    "SecurityTopic": "TP-SEGURIDAD-V1-LLAVES-ADD",
+    "ClientId": "demo-test",
+
+    "ProducerProperties": {
+      "BootstrapServers": [
+        "localhost:9092"
+      ]
+    },
+
+    "window-size": "10",
+    "threshold": "1",
+    "permitted-half-open-state": "1",
+    "minimum-number-of-calls": "1",
+    "open-state-duration": "60000",
+    "handler-class": "com.gs.ftt.producer.utils.LoggingHandler",
+    "initial-pool-size": "300",
+    "max-pool-size": "1000",
+    "queue-size": "300",
+
+    
+    "Beans": {
+      "demo-add": {
+        "Topic": "TP-DEMO-TEST-V1-DEMO-ADD",
+        "ValueClass": "com.gs.demo.test.v1.model.demo.add.DemoAdd",
+        "KeyClass": "System.String",
+        "KeySerializerClass": "",
+        "ValueSerializerClass": "",
+        "ErrorHandlerClass": "",
+        "SuccessHandlerClass": "",
+        "Retransmission": false,
+        "Immutable": false
+      }
+    },
+
+    "Logging": {
+      "LogLevel": {
+        "Default": "Information",
+        "Gs.Ftt.Producer": "Debug"
+      }
+    }
+  }
+}
+

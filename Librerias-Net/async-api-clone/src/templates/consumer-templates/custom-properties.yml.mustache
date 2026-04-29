@@ -1,0 +1,12 @@
+global-consumer:
+  custom-properties:
+      - key: ssl.keystore.type
+        value: ${global-consumer.ssl-keystore-type:PEM}
+      - key: ssl.keystore.certificate.chain
+        value: ${global-consumer.ssl-keystore-certificate-chain:null}
+      - key: ssl.keystore.key
+        value: ${global-consumer.ssl-keystore-key:null}
+      - key: ssl.truststore.type
+        value: ${global-consumer.ssl-truststore-type:PEM}
+      - key: ssl.truststore.certificates
+        value: ${global-consumer.ssl-truststore-certificates:null}

@@ -1,0 +1,28 @@
+server:
+  port: 8092
+
+
+logging:
+  level:
+    com.gs.credit.core.producer.configuracion.TaskKeyUpdater: DEBUG
+    com.gs.ftt.*: DEBUG
+
+global-producer:
+  secure: false
+  bootstrap-servers:
+    - kafka:9092
+
+  topic: TP-SEGURIDAD-V1-LLAVES-ADD
+
+  wait-key-updater: false
+  application-id: originacion
+  enabled-beans:
+    - ventas-add
+
+  secure-producer:
+    abonos-add:
+      error-handler-class: com.gs.coe.ds.producer.handlers.DatabaseExceptionHandler
+      success-handler-class: com.gs.coe.ds.producer.handlers.SuccessHandler
+
+
+required debug: true

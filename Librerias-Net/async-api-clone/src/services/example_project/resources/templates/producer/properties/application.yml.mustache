@@ -1,0 +1,15 @@
+server:
+  port: ${PRODUCER_PORT:8090}
+
+logging:
+  level:
+    com.gs.ftt.producer.*: DEBUG
+
+global-producer:
+  secure: false
+  application-id: {{ application-id }}
+
+  enabled-beans:
+    {{#beans}}
+      - {{bean-name}}
+    {{/beans}}

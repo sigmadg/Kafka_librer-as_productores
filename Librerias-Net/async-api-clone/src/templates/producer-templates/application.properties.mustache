@@ -1,0 +1,6 @@
+global-producer.group-id={{ group-id }}
+global-producer.security-topic={{ keys_topic }}
+global-producer.client-id={{ client_id }}
+{{#global-parameters}}
+global-producer.{{property-name}}={{property-value}}
+{{/global-parameters}}

@@ -1,0 +1,15 @@
+curl --location 'http://localhost:8090/demo-read' --header 'Content-Type: application/json' --data '{
+  "transaction": {
+    "transaction.id": "41548017-7cde-4ab6-b352-7359c1c61245",
+    "transaction.dateHour": "2024/09/1112:36:12",
+    "transaction.name": "DEMO-TEST-V1-DEMO",
+    "transaction.action": "READ",
+    "transaction.dateStartProcess": "2024-01-15T11:16:29.584-UTC-6",
+    "transaction.dateEndProcess": "2024-01-15T11:16:30.016-UTC-6"
+  },
+  "operation": {
+    "messageId": "123",
+    "message": "Hello World",
+    "timestamp": "2024-01-01T00:00:00Z"
+  }
+}'

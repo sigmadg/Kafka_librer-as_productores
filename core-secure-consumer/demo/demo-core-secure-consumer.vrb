@@ -1,0 +1,21 @@
+\frametitle{Ejemplo de Test - CipherManager}
+\begin{block}{Test de Equivalencia}
+\begin{lstlisting}[language=Java]
+[Test]
+public void CipherEntranceTool_AES_RetornaCipher()
+{
+    // Arrange
+    var cache = new MemoryCache(...);
+    var props = new GlobalProperties();
+    var manager = new CipherManager(cache, props);
+    var access = new Access { ... };
+
+    // Act
+    var cipher = manager.CipherEntranceTool("AES", access);
+
+    // Assert
+    Assert.That(cipher, Is.Not.Null);
+    Assert.That(cipher, Is.InstanceOf<AesGcmObjectCipher>());
+}
+\end{lstlisting}
+\end{block}

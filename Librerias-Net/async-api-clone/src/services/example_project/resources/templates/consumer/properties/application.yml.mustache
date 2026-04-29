@@ -1,0 +1,17 @@
+server:
+  port: ${CONSUMER_PORT:8091}
+
+logging:
+  level:
+    com.gs.ftt.consumer.*: DEBUG
+
+global-consumer:
+  secure: false
+  application-id: {{ application-id }}
+  security-topic: TP-SEGURIDAD-V1-LLAVES-ADD
+
+secure-consumer:
+  {{#beans}}
+  {{bean-name}}:
+    auto-offset-reset: earliest
+  {{/beans}}

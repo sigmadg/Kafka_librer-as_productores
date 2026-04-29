@@ -1,0 +1,6 @@
+folders:
+  default_curl_output: /media/e/Desarrollos/DataStreaming/flujo_ci_cd/adaptadores
+  default_installer_output: /media/e/Desarrollos/DataStreaming/flujo_ci_cd/adaptadores
+  default_example_output: /media/e/Desarrollos/DataStreaming/flujo_ci_cd/adaptadores
+  output: /media/e/Desarrollos/DataStreaming/flujo_ci_cd/adaptadores
+  schemas: /media/e/Desarrollos/DataStreaming/flujo_ci_cd/adaptadores

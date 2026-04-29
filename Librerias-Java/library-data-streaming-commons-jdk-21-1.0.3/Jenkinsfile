@@ -1,0 +1,8 @@
+@Library('libraries-deployment-sharedlibrary')_
+
+node{
+    configFileProvider([configFile(fileId: "deploy-library", variable: 'deploy-library',targetLocation:"$WORKSPACE/deploy-library.groovy")]){
+        def rootDir = pwd()
+        def tools = load "${rootDir}/deploy-library.groovy"
+    }
+}

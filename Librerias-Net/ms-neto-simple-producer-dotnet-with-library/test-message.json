@@ -1,0 +1,47 @@
+{
+  "transaccion": {
+    "id": "test-123-456-789",
+    "fechaHora": "2024/12/2912:00:00",
+    "nombre": "NETO-TIENDAS-SION-CLOUD-V1-VENTAS",
+    "accion": "ADD",
+    "fechaInicioProceso": "2024-12-29T12:00:00.000-UTC-6",
+    "fechaFinProceso": "2024-12-29T12:00:01.000-UTC-6"
+  },
+  "operacion": {
+    "idVenta": "20241229120000001",
+    "idConciliacion": "20241229120000001",
+    "idTipoOperacion": 9,
+    "idTienda": 2384,
+    "idIndicadorOperacion": 1,
+    "numeroEmpleadoAutorizador": "1080954",
+    "numeroEmpleadoCajero": "10090925",
+    "fueraDeLinea": false,
+    "fechaOperacion": "29/12/2024",
+    "fechaRegistroCentral": "29/12/2024",
+    "montoTotalVenta": "1500.50",
+    "ipTerminal": "192.168.1.100|CAJA(1)",
+    "pagos": [
+      {
+        "idTipo": 1,
+        "monto": "1500.50",
+        "referencia": "ref-test-12345",
+        "numeroVales": 0,
+        "importeRecibido": "1500.50"
+      }
+    ],
+    "articulos": [
+      {
+        "id": "ART-001",
+        "idTipoDescuento": 1,
+        "codigoBarras": "7501055321234",
+        "cantidad": 2,
+        "costo": "500",
+        "ieps": "0",
+        "importeDescuento": "50",
+        "iva": "16",
+        "precio": "750"
+      }
+    ]
+  }
+}
+

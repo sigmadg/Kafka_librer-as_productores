@@ -1,0 +1,11 @@
+package {{ package }}.autoconfig;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
+import com.gs.ftt.streaming.common.util.YamlPropertySourceFactory;
+
+@Configuration("{{ unidad_negocio }}-{{ dominio }}-consumer-properties")
+@PropertySource(value = "classpath:{{ properties_file_name }}")
+@PropertySource(value = "classpath:{{ yml_file_name }}", factory = YamlPropertySourceFactory.class)
+public class {{ autoconfig_class_name }} {
+}

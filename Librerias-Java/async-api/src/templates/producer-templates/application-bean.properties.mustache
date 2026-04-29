@@ -1,0 +1,12 @@
+{{#beans}}
+secure-producer.{{ bean_name }}.algorithm={{ algorithm }}
+secure-producer.{{ bean_name }}.key-serializer-class=org.apache.kafka.common.serialization.StringSerializer
+secure-producer.{{ bean_name }}.value-serializer-class=com.gs.ftt.streaming.common.serialization.AvroSerializer
+secure-producer.{{ bean_name }}.value-class={{ value_class }}
+secure-producer.{{ bean_name }}.topic={{ topic }}
+{{#bean-parameters}}
+secure-producer.{{ bean_name }}.{{property-name}}={{property-value}}
+{{/bean-parameters}}
+{{/beans}}
+
+

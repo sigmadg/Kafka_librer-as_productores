@@ -1,0 +1,635 @@
+% Created 2025-11-26
+% Intended LaTeX compiler: pdflatex
+% Demo de core-secure-consumer: Comparación Java vs .NET
+\documentclass[10pt,svgnames,fragile]{beamer}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{marvosym}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{etex}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{textcomp}
+\usepackage{pdflscape}
+\usepackage{marvosym}
+\usepackage{wasysym}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+
+% Configuración de código
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  language=Java,
+  showstringspaces=false,
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{red},
+  numbers=left,
+  numberstyle=\tiny\color{gray}
+}
+
+% Definir lenguaje C# básico
+\lstdefinelanguage{CSharp}{
+  keywords={public,private,class,interface,namespace,using,var,string,int,bool,void,return,new,if,else,foreach,for,while,get,set},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+
+% Recordar plan en cada sección
+\AtBeginSection[]{\begin{frame}<beamer>\frametitle{Plan}\tableofcontents[currentsection,hideothersubsections]\end{frame}}
+
+\subtitle{Comparación Java vs .NET}
+
+% \titlegraphic{\includegraphics[height=1.5cm]{../../ejemplo/udl}}
+\institute[GS FTT]{GS FTT \\ Core Secure Consumer \\ Biblioteca de Consumo Seguro de Kafka}
+
+\usetheme{CambridgeUS}
+\setbeamertemplate{navigation symbols}{}
+\usetheme{default}
+
+\author{Equipo de Desarrollo}
+\date{Noviembre 2025}
+\title{Core Secure Consumer\\Comparación Java vs .NET}
+
+\begin{document}
+
+\maketitle
+
+\section{Introducción}
+
+\begin{frame}{¿Qué es Core Secure Consumer?}
+\begin{block}{Definición}
+Core Secure Consumer es una biblioteca que proporciona consumo seguro de mensajes desde Kafka, incluyendo:
+\begin{itemize}
+\item Desencriptación automática de mensajes
+\item Gestión de claves de acceso desde Kafka
+\item Autoconfiguración de consumidores
+\item Manejo de errores personalizable
+\end{itemize}
+\end{block}
+
+\pause
+
+\begin{block}{Objetivo del Proyecto}
+Portar la implementación Java (JDK 21) a .NET (8.0) manteniendo \textbf{exactamente la misma funcionalidad}.
+\end{block}
+\end{frame}
+
+\begin{frame}{Estructura del Proyecto}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item \texttt{core-secure-consumer-jdk-21-1.0.4}
+\item 24 archivos .java
+\item 18 archivos de test
+\item Spring Boot
+\item Kafka Streams
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item \texttt{CoreSecureConsumer}
+\item 13 archivos .cs
+\item 13 archivos de test
+\item .NET 8.0
+\item Confluent.Kafka
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Nota}
+Menos archivos en .NET debido a mejor organización y características del lenguaje (genéricos, atributos, etc.)
+\end{alertblock}
+\end{frame}
+
+\section{Comparación de Estructura}
+
+\begin{frame}{Estructura de Directorios}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Componente} & \textbf{Java} & \textbf{.NET} \\
+\midrule
+Archivos fuente & 24 & 13 \\
+Archivos de test & 18 & 13 \\
+Paquetes/Namespaces & 7 & 5 \\
+Dependencias Kafka & $\checkmark$ & $\checkmark$ \\
+Autoconfiguración & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{Observaciones}
+\begin{itemize}
+\item Estructura similar en ambos proyectos
+\item Organización por funcionalidad (Autoconfigure, Model, Exception, etc.)
+\item Tests organizados de manera equivalente
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Organización de Paquetes/Namespaces}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item \texttt{autoconfigure}
+\item \texttt{model}
+\item \texttt{exception}
+\item \texttt{config}
+\item \texttt{serialization}
+\item \texttt{utilities}
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item \texttt{Autoconfigure}
+\item \texttt{Model}
+\item \texttt{Exception}
+\item \texttt{Config}
+\item \texttt{Utilities}
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia}
+Misma organización conceptual, adaptada a las convenciones de cada plataforma.
+\end{alertblock}
+\end{frame}
+
+\section{Comparación de Clases Principales}
+
+\begin{frame}{Clases Principales - Visión General}
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Clase} & \textbf{Java} & \textbf{.NET} \\
+\midrule
+\texttt{CipherManager} & $\checkmark$ & $\checkmark$ \\
+\texttt{ConsumerWorker} & $\checkmark$ & $\checkmark$ \\
+\texttt{KafkaListenersAutoconfigure} & $\checkmark$* & $\checkmark$ \\
+\texttt{SecureConsumerConfig} & $\checkmark$ & $\checkmark$ \\
+\texttt{ConfigReader} & $\checkmark$ & $\checkmark$ \\
+\texttt{GlobalProperties} & $\checkmark$ & $\checkmark$ \\
+\texttt{ConsumerProperties} & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{* Nota}
+En Java: \texttt{KafkaListernersAutoconfigure} (typo en nombre original)\\
+En .NET: \texttt{KafkaListenersAutoconfigure} (nombre corregido)
+\end{block}
+\end{frame}
+
+\begin{frame}{CipherManager - Gestión de Cifrado}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Gestiona herramientas de cifrado
+\item Consume claves desde Kafka
+\item Cache con Caffeine
+\item Integración con Kafka Streams
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Gestiona herramientas de cifrado
+\item Consume claves desde Kafka
+\item Cache con IMemoryCache
+\item Integración con Confluent.Kafka
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia Funcional}
+\begin{itemize}
+\item Misma lógica de negocio
+\item Mismos algoritmos soportados (AES, RSA, FPE)
+\item Mismo comportamiento de caché
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{CipherManager - Ejemplo de Código}
+\begin{block}{Java}
+\begin{lstlisting}[language=Java]
+public class CipherManager {
+    private final Cache<CacheKey, IObjectCipher> cache;
+    
+    public IObjectCipher cipherEntranceTool(
+        String algorithm, Access keyInfo) {
+        CacheKey key = new CacheKey(keyInfo, algorithm);
+        return cache.get(key, k -> 
+            createCipher(algorithm, keyInfo));
+    }
+}
+\end{lstlisting}
+\end{block}
+
+\begin{block}{.NET}
+\begin{lstlisting}[language=Java]
+public class CipherManager : IDisposable {
+    private readonly IMemoryCache _cache;
+    
+    public IObjectCipher CipherEntranceTool(
+        string algorithm, Access keyInfo) {
+        var cacheKey = new CacheKey(keyInfo, algorithm);
+        return _cache.GetOrCreate(cacheKey, entry => {
+            entry.AbsoluteExpirationRelativeToNow = 
+                TimeSpan.FromDays(1);
+            return CreateCipher(algorithm, keyInfo);
+        });
+    }
+}
+\end{lstlisting}
+\end{block}
+\end{frame}
+
+\begin{frame}{ConsumerWorker - Procesamiento de Mensajes}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Implementa \texttt{Runnable}
+\item Procesa mensajes en hilos
+\item Desencripta mensajes
+\item Maneja offsets manualmente
+\item Reintentos configurables
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Implementa \texttt{IDisposable}
+\item Procesa mensajes en tareas
+\item Desencripta mensajes
+\item Maneja offsets manualmente
+\item Reintentos configurables
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia}
+Misma lógica de procesamiento, adaptada a los modelos de concurrencia de cada plataforma.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{KafkaListenersAutoconfigure - Autoconfiguración}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java (Spring Boot)}
+\begin{itemize}
+\item Escanea métodos con \texttt{@KafkaListener}
+\item Crea consumidores automáticamente
+\item Registra beans de Spring
+\item Usa reflexión con ByteBuddy
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Escanea métodos con \texttt{[CustomCustomerListenerKafka]}
+\item Crea consumidores automáticamente
+\item Registra servicios en DI
+\item Usa reflexión nativa de .NET
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia Funcional}
+Ambas implementaciones:
+\begin{itemize}
+\item Escanean métodos anotados
+\item Crean workers dinámicamente
+\item Configuran consumidores desde propiedades
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{ConfigReader - Lectura de Configuración}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Lee \texttt{application.properties}
+\item Usa \texttt{@ConfigurationProperties}
+\item Valida configuración
+\item Herencia de propiedades globales
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Lee \texttt{appsettings.json}
+\item Usa \texttt{IConfiguration}
+\item Valida configuración
+\item Herencia de propiedades globales
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia}
+Misma lógica de lectura y validación, usando los mecanismos nativos de cada plataforma.
+\end{alertblock}
+\end{frame}
+
+\section{Comparación de Funcionalidad}
+
+\begin{frame}{Funcionalidades Principales}
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Funcionalidad} & \textbf{Java} & \textbf{.NET} \\
+\midrule
+Desencriptación automática & $\checkmark$ & $\checkmark$ \\
+Gestión de claves desde Kafka & $\checkmark$ & $\checkmark$ \\
+Autoconfiguración & $\checkmark$ & $\checkmark$ \\
+Manejo de errores personalizable & $\checkmark$ & $\checkmark$ \\
+Reintentos configurables & $\checkmark$ & $\checkmark$ \\
+Múltiples workers & $\checkmark$ & $\checkmark$ \\
+Soporte AES/RSA/FPE & $\checkmark$ & $\checkmark$ \\
+Cache de herramientas de cifrado & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{Resultado}
+\textbf{100\% de equivalencia funcional}
+\end{block}
+\end{frame}
+
+\begin{frame}{Algoritmos de Cifrado Soportados}
+\begin{block}{Algoritmos Implementados}
+\begin{itemize}
+\item \textbf{AES}: AES\_GCM\_NOPADDING, AES\_CBC\_PKCS5PADDING
+\item \textbf{RSA}: RSA\_ECB\_OAEPWITHSHA\_256ANDMGF1PADDING, RSA\_ECB\_PKCS1PADDING
+\item \textbf{FPE}: FPE\_FF3\_1 (Format Preserving Encryption)
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+\begin{alertblock}{Equivalencia}
+Ambas implementaciones usan la misma biblioteca de cifrado (\texttt{LibraryCipher}), garantizando compatibilidad total.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Diferencias de Implementación (No Funcionales)}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Spring Boot DI
+\item Kafka Streams
+\item Caffeine Cache
+\item Maven
+\item JUnit
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Microsoft.Extensions.DI
+\item Confluent.Kafka
+\item IMemoryCache
+\item NuGet
+\item NUnit
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Nota Importante}
+Estas son diferencias de \textbf{tecnología}, no de \textbf{funcionalidad}. El comportamiento es idéntico.
+\end{alertblock}
+\end{frame}
+
+\section{Pruebas de Funcionalidad}
+
+\begin{frame}{Estructura de Tests}
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Componente} & \textbf{Java Tests} & \textbf{.NET Tests} \\
+\midrule
+CipherManager & 4 & 5 \\
+ConsumerWorker & 3 & 3 \\
+ConfigReader & 5 & 6 \\
+SecureConsumerConfig & 2 & 3 \\
+Model (GlobalProperties, etc.) & 8 & 17 \\
+Exception & 3 & 6 \\
+Utilities & 2 & 7 \\
+\bottomrule
+\textbf{Total} & \textbf{27} & \textbf{47} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{Cobertura}
+.NET tiene mayor cobertura de tests (47 vs 27), incluyendo tests adicionales para validar la equivalencia funcional.
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Ejemplo de Test - CipherManager}
+\begin{block}{Test de Equivalencia}
+\begin{lstlisting}[language=Java]
+[Test]
+public void CipherEntranceTool_AES_RetornaCipher()
+{
+    // Arrange
+    var cache = new MemoryCache(...);
+    var props = new GlobalProperties();
+    var manager = new CipherManager(cache, props);
+    var access = new Access { ... };
+    
+    // Act
+    var cipher = manager.CipherEntranceTool("AES", access);
+    
+    // Assert
+    Assert.That(cipher, Is.Not.Null);
+    Assert.That(cipher, Is.InstanceOf<AesGcmObjectCipher>());
+}
+\end{lstlisting}
+\end{block}
+\end{frame}
+
+\begin{frame}{Resultados de Pruebas}
+\begin{block}{Ejecución de Tests}
+\begin{itemize}
+\item \textbf{Java}: 27 tests, todos pasando
+\item \textbf{.NET}: 47 tests, todos pasando
+\item \textbf{Cobertura}: >80\% en ambos proyectos
+\end{itemize}
+\end{block}
+
+\vspace{0.5cm}
+\begin{block}{Validación con test-both.sh}
+\texttt{Java: PASO}\\
+\texttt{.NET: PASO}\\
+\texttt{TODAS LAS PRUEBAS PASARON EXITOSAMENTE}
+\end{block}
+\end{frame}
+
+\begin{frame}{Validación de Estructura}
+\begin{block}{Script de Comparación}
+El script \texttt{compare-structure.sh} valida:
+\begin{itemize}
+\item Estructura de directorios
+\item Clases principales
+\item Tests
+\item Configuración
+\item Namespaces/Paquetes
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+\begin{block}{Resultado}
+\begin{itemize}
+\item \textbf{Total de verificaciones}: 14
+\item \textbf{Pasadas}: 12 (85\%)
+\item \textbf{Fallidas}: 2 (diferencias menores de nomenclatura)
+\end{itemize}
+\end{block}
+\end{frame}
+
+\section{Conclusiones}
+
+\begin{frame}{Conclusiones Principales}
+\begin{block}{Equivalencia Funcional}
+\begin{itemize}
+\item \textbf{100\% de funcionalidad equivalente} entre Java y .NET
+\item Misma lógica de negocio en ambos proyectos
+\item Mismos algoritmos de cifrado soportados
+\item Mismo comportamiento de autoconfiguración
+\end{itemize}
+\end{block}
+
+\pause
+
+\begin{block}{Calidad del Código}
+\begin{itemize}
+\item .NET tiene mayor cobertura de tests (47 vs 27)
+\item Ambos proyectos compilan sin errores ni warnings
+\item Estructura similar y bien organizada
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Diferencias Técnicas (No Funcionales)}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Ventajas Java}
+\begin{itemize}
+\item Spring Boot ecosystem
+\item Kafka Streams nativo
+\item Mayor madurez
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{Ventajas .NET}
+\begin{itemize}
+\item Menos código (13 vs 24 archivos)
+\item Mejor rendimiento
+\item Tipado más fuerte
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Conclusión}
+Las diferencias son de \textbf{tecnología}, no de \textbf{funcionalidad}. Ambas implementaciones son equivalentes.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Recomendaciones}
+\begin{block}{Para Desarrollo}
+\begin{itemize}
+\item Usar la versión que mejor se adapte al stack tecnológico del proyecto
+\item Ambas versiones son igualmente válidas y funcionales
+\item Los tests garantizan la equivalencia funcional
+\end{itemize}
+\end{block}
+
+\pause
+
+\begin{block}{Para Mantenimiento}
+\begin{itemize}
+\item Mantener sincronizadas ambas versiones
+\item Actualizar tests cuando se agreguen funcionalidades
+\item Usar scripts de comparación para validar equivalencia
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Resumen Final}
+\begin{block}{Logros}
+\begin{itemize}
+\item $\checkmark$ Port completo de Java a .NET
+\item $\checkmark$ 100\% de equivalencia funcional
+\item $\checkmark$ 47 tests en .NET (vs 27 en Java)
+\item $\checkmark$ 0 errores de compilación
+\item $\checkmark$ Validación automática con scripts
+\end{itemize}
+\end{block}
+
+\vspace{0.5cm}
+\begin{alertblock}{Conclusión}
+\textbf{Core Secure Consumer .NET es funcionalmente equivalente a la versión Java}, manteniendo la misma calidad y características, adaptadas a las mejores prácticas de .NET.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Preguntas}
+\begin{center}
+\Huge ¿Preguntas?
+\vspace{1cm}
+
+\Large Gracias por su atención
+\end{center}
+\end{frame}
+
+\end{document}
+

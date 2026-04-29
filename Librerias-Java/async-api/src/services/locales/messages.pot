@@ -1,0 +1,59 @@
+msgid "transaction"
+msgstr ""
+
+msgid "operation"
+msgstr ""
+
+msgid "transaction.id"
+msgstr ""
+
+msgid "transaction.id.description"
+msgstr ""
+
+msgid "header.accessId.description"
+msgstr ""
+
+msgid "transaction.dateHour"
+msgstr ""
+
+msgid "transaction.dateHour.description"
+msgstr ""
+
+msgid "transaction.name"
+msgstr ""
+
+msgid "transaction.name.description"
+msgstr ""
+
+msgid "transaction.action"
+msgstr ""
+
+msgid "transaction.action.description"
+msgstr ""
+
+msgid "transaction.dateStartProcess"
+msgstr ""
+
+msgid "transaction.dateStartProcess.description"
+msgstr ""
+
+msgid "transaction.dateEndProcess"
+msgstr ""
+
+msgid "transaction.dateEndProcess.description"
+msgstr ""
+
+msgid "payload.default.description"
+msgstr ""
+
+msgid "transaction.schemaVersion"
+msgstr ""
+
+msgid "transaction.schemaVersion.description"
+msgstr ""
+
+msgid "transaction.origin"
+msgstr ""
+
+msgid "transaction.origin.description"
+msgstr ""

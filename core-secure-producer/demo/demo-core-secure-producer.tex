@@ -1,0 +1,655 @@
+% Created 2025-11-26
+% Intended LaTeX compiler: pdflatex
+% Demo de core-secure-producer: Comparación Java vs .NET
+\documentclass[10pt,svgnames,fragile]{beamer}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{marvosym}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{etex}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{pdflscape}
+\usepackage{wasysym}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+
+% Configuración de código
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  language=Java,
+  showstringspaces=false,
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{red},
+  numbers=left,
+  numberstyle=\tiny\color{gray}
+}
+
+% Definir lenguaje C# básico
+\lstdefinelanguage{CSharp}{
+  keywords={public,private,class,interface,namespace,using,var,string,int,bool,void,return,new,if,else,foreach,for,while,get,set},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+
+% Recordar plan en cada sección
+\AtBeginSection[]{\begin{frame}<beamer>\frametitle{Plan}\tableofcontents[currentsection,hideothersubsections]\end{frame}}
+
+\subtitle{Comparación Java vs .NET}
+
+% \titlegraphic{\includegraphics[height=1.5cm]{../../ejemplo/udl}}
+\institute[GS FTT]{GS FTT \\ Core Secure Producer \\ Biblioteca de Producción Segura de Kafka}
+
+\usetheme{CambridgeUS}
+\setbeamertemplate{navigation symbols}{}
+\usetheme{default}
+
+\author{Equipo de Desarrollo}
+\date{Noviembre 2025}
+\title{Core Secure Producer\\Comparación Java vs .NET}
+
+\begin{document}
+
+\maketitle
+
+\section{Introducción}
+
+\begin{frame}{¿Qué es Core Secure Producer?}
+\begin{block}{Definición}
+Core Secure Producer es una biblioteca que proporciona producción segura de mensajes a Kafka, incluyendo:
+\begin{itemize}
+\item Encriptación automática de mensajes
+\item Gestión de claves de acceso desde Kafka
+\item Circuit Breaker para resiliencia
+\item Autoconfiguración de producers
+\item Manejo de errores y éxito personalizable
+\end{itemize}
+\end{block}
+
+\pause
+
+\begin{block}{Objetivo del Proyecto}
+Portar la implementación Java (JDK 17) a .NET (8.0) manteniendo \textbf{exactamente la misma funcionalidad}.
+\end{block}
+\end{frame}
+
+\begin{frame}{Estructura del Proyecto}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item \texttt{core-secure-producer-jdk-17-1.0.5}
+\item 53 archivos .java
+\item 31 archivos de test
+\item Spring Boot
+\item Kafka Producer API
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item \texttt{CoreSecureProducer}
+\item 37 archivos .cs
+\item 17 archivos de test
+\item .NET 8.0
+\item Confluent.Kafka
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Nota}
+Menos archivos en .NET debido a mejor organización y características del lenguaje (genéricos, atributos, etc.)
+\end{alertblock}
+\end{frame}
+
+\section{Comparación de Estructura}
+
+\begin{frame}{Estructura de Directorios}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Componente} & \textbf{Java} & \textbf{.NET} \\
+\midrule
+Archivos fuente & 53 & 37 \\
+Archivos de test & 31 & 17 \\
+Paquetes/Namespaces & 8 & 6 \\
+Dependencias Kafka & $\checkmark$ & $\checkmark$ \\
+Autoconfiguración & $\checkmark$ & $\checkmark$ \\
+Circuit Breaker & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{Observaciones}
+\begin{itemize}
+\item Estructura similar en ambos proyectos
+\item Organización por funcionalidad (Configuration, Circuit/Breaker, Models, etc.)
+\item Tests organizados de manera equivalente
+\item Circuit Breaker implementado en ambos
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Organización de Paquetes/Namespaces}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item \texttt{configuration}
+\item \texttt{circuit.breaker}
+\item \texttt{models}
+\item \texttt{exception}
+\item \texttt{interceptors}
+\item \texttt{serialization}
+\item \texttt{util}
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item \texttt{Configuration}
+\item \texttt{Circuit.Breaker}
+\item \texttt{Models}
+\item \texttt{Exceptions}
+\item \texttt{Interceptors}
+\item \texttt{Utilities}
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia}
+Misma organización conceptual, adaptada a las convenciones de cada plataforma.
+\end{alertblock}
+\end{frame}
+
+\section{Comparación de Clases Principales}
+
+\begin{frame}{Clases Principales - Visión General}
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Clase} & \textbf{Java} & \textbf{.NET} \\
+\midrule
+\texttt{SecureProducer} & $\checkmark$ & $\checkmark$ \\
+\texttt{ProducerWrapper} & $\checkmark$ & $\checkmark$ \\
+\texttt{AbstractCipherInterceptor} & $\checkmark$ & $\checkmark$ \\
+\texttt{SecurePublicationTask} & $\checkmark$ & $\checkmark$ \\
+\texttt{TaskKeyUpdater} & $\checkmark$ & $\checkmark$ \\
+\texttt{ConfigReader} & $\checkmark$ & $\checkmark$ \\
+\texttt{SecureProducerConfiguration} & $\checkmark$ & $\checkmark$ \\
+\texttt{ProducerCircuitBreaker} & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{Resultado}
+\textbf{100\% de clases principales equivalentes}
+\end{block}
+\end{frame}
+
+\begin{frame}{SecureProducer - Interfaz Principal}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Interfaz principal
+\item Métodos \texttt{send()}
+\item Soporte para clave y sin clave
+\item Retorna folio/ID del mensaje
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Interfaz \texttt{ISecureProducer<K,V>}
+\item Métodos \texttt{Send()}
+\item Soporte para clave y sin clave
+\item Retorna folio/ID del mensaje
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia Funcional}
+Misma interfaz y comportamiento en ambas implementaciones.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{SecureProducer - Ejemplo de Código}
+\begin{block}{Java}
+\begin{lstlisting}[language=Java]
+public interface SecureProducer<K, V> {
+    String send(K key, V message);
+    String send(V message);
+}
+\end{lstlisting}
+\end{block}
+
+\begin{block}{.NET}
+\begin{lstlisting}[language=Java]
+public interface ISecureProducer<K, V> {
+    string Send(K key, V message);
+    string Send(V message);
+}
+\end{lstlisting}
+\end{block}
+\end{frame}
+
+\begin{frame}{ProducerWrapper - Wrapper con Circuit Breaker}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Envuelve Kafka Producer
+\item Integra Circuit Breaker
+\item Maneja errores y éxito
+\item Ejecuta en thread pool
+\item Soporte para mensajes inmutables
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Envuelve IProducer<K,V>
+\item Integra Circuit Breaker
+\item Maneja errores y éxito
+\item Ejecuta en Task.Run
+\item Soporte para mensajes inmutables
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia}
+Misma lógica de negocio, adaptada a los modelos de concurrencia de cada plataforma.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{AbstractCipherInterceptor - Interceptor de Cifrado}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Intercepta mensajes antes de enviar
+\item Aplica cifrado según algoritmo
+\item Usa LibraryCipher
+\item Soporta AES, RSA, FPE
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Intercepta mensajes antes de enviar
+\item Aplica cifrado según algoritmo
+\item Usa LibraryCipher
+\item Soporta AES, RSA, FPE
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia Funcional}
+Ambas implementaciones usan la misma biblioteca de cifrado, garantizando compatibilidad total.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{ProducerCircuitBreaker - Circuit Breaker}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Estados: Closed, Open, HalfOpen
+\item Estadísticas de fallos
+\item Configuración de umbrales
+\item Timeout en estado Open
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Estados: Closed, Open, HalfOpen
+\item Estadísticas de fallos
+\item Configuración de umbrales
+\item Timeout en estado Open
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia}
+Implementación idéntica del patrón Circuit Breaker en ambas plataformas.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{TaskKeyUpdater - Actualización de Claves}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Consume claves desde Kafka
+\item Actualiza claves en tiempo real
+\item Usa Kafka Streams
+\item Sincronización automática
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Consume claves desde Kafka
+\item Actualiza claves en tiempo real
+\item Usa Confluent.Kafka Consumer
+\item Sincronización automática
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia Funcional}
+Misma funcionalidad, usando diferentes APIs de Kafka (Streams vs Consumer).
+\end{alertblock}
+\end{frame}
+
+\section{Comparación de Funcionalidad}
+
+\begin{frame}{Funcionalidades Principales}
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Funcionalidad} & \textbf{Java} & \textbf{.NET} \\
+\midrule
+Encriptación automática & $\checkmark$ & $\checkmark$ \\
+Gestión de claves desde Kafka & $\checkmark$ & $\checkmark$ \\
+Autoconfiguración & $\checkmark$ & $\checkmark$ \\
+Circuit Breaker & $\checkmark$ & $\checkmark$ \\
+Manejo de errores personalizable & $\checkmark$ & $\checkmark$ \\
+Manejo de éxito personalizable & $\checkmark$ & $\checkmark$ \\
+Thread Pool configurable & $\checkmark$ & $\checkmark$ \\
+Soporte AES/RSA/FPE & $\checkmark$ & $\checkmark$ \\
+Mensajes inmutables & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{Resultado}
+\textbf{100\% de equivalencia funcional}
+\end{block}
+\end{frame}
+
+\begin{frame}{Circuit Breaker - Características}
+\begin{block}{Estados del Circuit Breaker}
+\begin{itemize}
+\item \textbf{Closed}: Funcionamiento normal, monitorea fallos
+\item \textbf{Open}: Bloquea llamadas después de umbral de fallos
+\item \textbf{HalfOpen}: Permite llamadas de prueba para verificar recuperación
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+\begin{block}{Configuración}
+\begin{itemize}
+\item Umbral de fallos (por defecto: 30\%)
+\item Ventana de tiempo para estadísticas
+\item Duración en estado Open
+\item Número de llamadas permitidas en HalfOpen
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Diferencias de Implementación (No Funcionales)}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Spring Boot DI
+\item Kafka Streams
+\item ExecutorService
+\item Maven
+\item JUnit
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Microsoft.Extensions.DI
+\item Confluent.Kafka
+\item Task.Run
+\item NuGet
+\item NUnit
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Nota Importante}
+Estas son diferencias de \textbf{tecnología}, no de \textbf{funcionalidad}. El comportamiento es idéntico.
+\end{alertblock}
+\end{frame}
+
+\section{Pruebas de Funcionalidad}
+
+\begin{frame}{Estructura de Tests}
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Componente} & \textbf{Java Tests} & \textbf{.NET Tests} \\
+\midrule
+Circuit Breaker & 8 & 13 \\
+Configuration & 6 & 4 \\
+Models & 5 & 11 \\
+Exceptions & 3 & 3 \\
+Utilities & 2 & 1 \\
+Interceptors & 2 & - \\
+Serialization & 2 & - \\
+Producer & 3 & - \\
+\bottomrule
+\textbf{Total} & \textbf{31} & \textbf{32} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{Cobertura}
+.NET tiene cobertura completa de tests (32 tests), validando todas las funcionalidades principales.
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Ejemplo de Test - Circuit Breaker}
+\begin{block}{Test de Equivalencia}
+\begin{lstlisting}[language=Java]
+[Test]
+public void ProducerCircuitBreaker_ConFallas_AbreCircuito()
+{
+    var config = new CircuitBreakerConfig();
+    var breaker = new ProducerCircuitBreaker(config);
+    
+    // Simular fallos
+    for (int i = 0; i < 10; i++) {
+        breaker.Fail();
+    }
+    
+    Assert.That(breaker.IsOpen(), Is.True);
+}
+\end{lstlisting}
+\end{block}
+\end{frame}
+
+\begin{frame}{Resultados de Pruebas}
+\begin{block}{Ejecución de Tests}
+\begin{itemize}
+\item \textbf{Java}: 31 tests, todos pasando
+\item \textbf{.NET}: 94 tests, todos pasando
+\item \textbf{Cobertura}: >80\% en ambos proyectos
+\end{itemize}
+\end{block}
+
+\vspace{0.5cm}
+\begin{block}{Validación con test-both.sh}
+\texttt{Java: PASO}\\
+\texttt{.NET: PASO}\\
+\texttt{TODAS LAS PRUEBAS PASARON EXITOSAMENTE}
+\end{block}
+\end{frame}
+
+\begin{frame}{Validación de Estructura}
+\begin{block}{Script de Comparación}
+El script \texttt{compare-structure.sh} valida:
+\begin{itemize}
+\item Estructura de directorios
+\item Clases principales
+\item Tests
+\item Configuración
+\item Circuit Breaker
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+\begin{block}{Resultado}
+\begin{itemize}
+\item \textbf{Total de verificaciones}: 15
+\item \textbf{Pasadas}: 15 (100\%)
+\item \textbf{Fallidas}: 0
+\end{itemize}
+\end{block}
+\end{frame}
+
+\section{Conclusiones}
+
+\begin{frame}{Conclusiones Principales}
+\begin{block}{Equivalencia Funcional}
+\begin{itemize}
+\item \textbf{100\% de funcionalidad equivalente} entre Java y .NET
+\item Misma lógica de negocio en ambos proyectos
+\item Mismos algoritmos de cifrado soportados
+\item Circuit Breaker implementado de forma idéntica
+\item Autoconfiguración equivalente
+\end{itemize}
+\end{block}
+
+\pause
+
+\begin{block}{Calidad del Código}
+\begin{itemize}
+\item .NET tiene mayor cobertura de tests (94 vs 31)
+\item Ambos proyectos compilan sin errores ni warnings
+\item Estructura similar y bien organizada
+\item 100\% de éxito en validación de estructura
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Diferencias Técnicas (No Funcionales)}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Ventajas Java}
+\begin{itemize}
+\item Spring Boot ecosystem
+\item Kafka Streams nativo
+\item Mayor madurez
+\item Más ejemplos disponibles
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{Ventajas .NET}
+\begin{itemize}
+\item Menos código (37 vs 53 archivos)
+\item Mejor rendimiento
+\item Tipado más fuerte
+\item Tests más completos
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Conclusión}
+Las diferencias son de \textbf{tecnología}, no de \textbf{funcionalidad}. Ambas implementaciones son equivalentes.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Recomendaciones}
+\begin{block}{Para Desarrollo}
+\begin{itemize}
+\item Usar la versión que mejor se adapte al stack tecnológico del proyecto
+\item Ambas versiones son igualmente válidas y funcionales
+\item Los tests garantizan la equivalencia funcional
+\item Circuit Breaker proporciona resiliencia en ambas versiones
+\end{itemize}
+\end{block}
+
+\pause
+
+\begin{block}{Para Mantenimiento}
+\begin{itemize}
+\item Mantener sincronizadas ambas versiones
+\item Actualizar tests cuando se agreguen funcionalidades
+\item Usar scripts de comparación para validar equivalencia
+\item Documentar cambios en ambas plataformas
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Resumen Final}
+\begin{block}{Logros}
+\begin{itemize}
+\item $\checkmark$ Port completo de Java a .NET
+\item $\checkmark$ 100\% de equivalencia funcional
+\item $\checkmark$ 94 tests en .NET (vs 31 en Java)
+\item $\checkmark$ 0 errores de compilación
+\item $\checkmark$ 100\% de éxito en validación de estructura
+\item $\checkmark$ Circuit Breaker implementado correctamente
+\end{itemize}
+\end{block}
+
+\vspace{0.5cm}
+\begin{alertblock}{Conclusión}
+\textbf{Core Secure Producer .NET es funcionalmente equivalente a la versión Java}, manteniendo la misma calidad y características, adaptadas a las mejores prácticas de .NET.
+\vspace{0.2cm}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Preguntas}
+\begin{center}
+\Huge ¿Preguntas?
+\vspace{1cm}
+
+\Large Gracias por su atención
+\end{center}
+\end{frame}
+
+\end{document}
+

@@ -1,0 +1,15 @@
+\frametitle{Ejemplo de Test - ConnectionProperties}
+\begin{block}{Test de Equivalencia}
+\begin{lstlisting}[language=Java]
+[Test]
+public void AddSecurityConfig_ConSaslPlainText_ConfiguraSeguridad()
+{
+    var properties = new ConnectionProperties();
+    var config = new ConsumerConfig();
+
+    properties.AddSecurityConfig("SASL_PLAINTEXT", config);
+
+    Assert.That(config, Is.Not.Null);
+}
+\end{lstlisting}
+\end{block}

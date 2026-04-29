@@ -1,0 +1,63 @@
+{
+  "type": "record",
+  "name": "ComprasAdd",
+  "namespace": "com.gs.italika.prueba.v1.model.compras.add",
+  "fields": [
+    {
+      "name": "operation",
+      "type": {
+        "type": "record",
+        "name": "Operation",
+        "namespace": "com.gs.ftt.producer",
+        "fields": [
+          {
+            "name": "messageId",
+            "type": "string"
+          },
+          {
+            "name": "message",
+            "type": "string"
+          },
+          {
+            "name": "timestamp",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "transaction",
+      "type": {
+        "type": "record",
+        "name": "Transaction",
+        "namespace": "com.gs.ftt.producer",
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "fechaHora",
+            "type": "string"
+          },
+          {
+            "name": "nombre",
+            "type": "string"
+          },
+          {
+            "name": "accion",
+            "type": "string"
+          },
+          {
+            "name": "fechaInicioProceso",
+            "type": "string"
+          },
+          {
+            "name": "fechaFinProceso",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

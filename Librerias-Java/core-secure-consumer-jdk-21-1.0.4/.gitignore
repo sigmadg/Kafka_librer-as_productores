@@ -1,0 +1,6 @@
+.idea/
+target/
+.scannerwork/*
+*.iml
+*.zip
+.run

@@ -1,0 +1,24 @@
+folders:
+  default_curl_output: ./output
+  default_installer_output: ./output
+  default_example_output: ./output
+  output: ./output
+  schemas: ./output/schemas
+bucket:
+  host: http://coe:7000
+  name: test-sergio-1028945
+  credentials:
+      user: minioadmin
+      pass: minioadmin
+
+web:
+  basepath: /ftt/specs-generator/v1
+registry:
+  implementation: schema-registry
+  url: http://10.10.108.249:8081
+  basicAuth: V0FMNDNNVVZNM0VPM01NUTpPOURSWjQzeVdYSkp4dFJURlZVa21yUE5ERUc5Z0hNMXdVK25RK1kycUI3cE1VUmc2WVRBdEdZaHRTZFJlaWly
+  glue-registry: registry-dos
+services:
+  microservice-schema-register:
+    host: http://localhost:8080
+    resource: /ut/avr/schema/infer/generar

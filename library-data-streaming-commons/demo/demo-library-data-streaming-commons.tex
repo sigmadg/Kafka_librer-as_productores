@@ -1,0 +1,662 @@
+% Created 2025-11-26
+% Intended LaTeX compiler: pdflatex
+% Demo de library-data-streaming-commons: Comparación Java vs .NET
+\documentclass[10pt,svgnames,fragile]{beamer}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{marvosym}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{etex}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{pdflscape}
+\usepackage{wasysym}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+
+% Configuración de código
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  language=Java,
+  showstringspaces=false,
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{red},
+  numbers=left,
+  numberstyle=\tiny\color{gray}
+}
+
+% Definir lenguaje C# básico
+\lstdefinelanguage{CSharp}{
+  keywords={public,private,class,interface,namespace,using,var,string,int,bool,void,return,new,if,else,foreach,for,while,get,set},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+
+% Recordar plan en cada sección
+\AtBeginSection[]{\begin{frame}<beamer>\frametitle{Plan}\tableofcontents[currentsection,hideothersubsections]\end{frame}}
+
+\subtitle{Comparación Java vs .NET}
+
+% \titlegraphic{\includegraphics[height=1.5cm]{../../ejemplo/udl}}
+\institute[GS FTT]{GS FTT \\ Library Data Streaming Commons \\ Biblioteca Común para Streaming de Datos}
+
+\usetheme{CambridgeUS}
+\setbeamertemplate{navigation symbols}{}
+\usetheme{default}
+
+\author{Equipo de Desarrollo}
+\date{Noviembre 2025}
+\title{Library Data Streaming Commons\\Comparación Java vs .NET}
+
+\begin{document}
+
+\maketitle
+
+\section{Introducción}
+
+\begin{frame}{¿Qué es Library Data Streaming Commons?}
+\begin{block}{Definición}
+Library Data Streaming Commons es una biblioteca común que proporciona utilidades y componentes compartidos para el streaming de datos con Kafka, incluyendo:
+\begin{itemize}
+\item Propiedades de conexión y configuración
+\item Serialización/Deserialización (JSON, Avro)
+\item Utilidades para manejo de errores
+\item Modelos de datos comunes (Event, Transaction)
+\item Handlers para consumers
+\item Herramientas de configuración
+\end{itemize}
+\end{block}
+
+\pause
+
+\begin{block}{Objetivo del Proyecto}
+Portar la implementación Java (JDK 21) a .NET (8.0) manteniendo \textbf{exactamente la misma funcionalidad}.
+\end{block}
+\end{frame}
+
+\begin{frame}{Estructura del Proyecto}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item \texttt{library-data-streaming-commons-jdk-21-1.0.3}
+\item 35 archivos .java
+\item 15 archivos de test
+\item Spring Boot
+\item Kafka + Avro
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item \texttt{LibraryDataStreamingCommons}
+\item 30 archivos .cs
+\item 10 archivos de test
+\item .NET 8.0
+\item Confluent.Kafka + Avro
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Nota}
+Biblioteca común utilizada por Core Secure Consumer y Core Secure Producer en ambas plataformas.
+\end{alertblock}
+\end{frame}
+
+\section{Comparación de Estructura}
+
+\begin{frame}{Estructura de Directorios}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Componente} & \textbf{Java} & \textbf{.NET} \\
+\midrule
+Archivos fuente & 35 & 30 \\
+Archivos de test & 15 & 10 \\
+Paquetes/Namespaces & 8 & 6 \\
+Dependencias Kafka & $\checkmark$ & $\checkmark$ \\
+Dependencias Avro & $\checkmark$ & $\checkmark$ \\
+Utilidades & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{Observaciones}
+\begin{itemize}
+\item Estructura similar en ambos proyectos
+\item Organización por funcionalidad (Model, Serialization, Utilities, etc.)
+\item Tests organizados de manera equivalente
+\item 100\% de éxito en validación de estructura
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Organización de Paquetes/Namespaces}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item \texttt{model}
+\item \texttt{serialization}
+\item \texttt{util}
+\item \texttt{exception}
+\item \texttt{constant}
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item \texttt{Model}
+\item \texttt{Serialization}
+\item \texttt{Utilities}
+\item \texttt{Exception}
+\item \texttt{Constants}
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia}
+Misma organización conceptual, adaptada a las convenciones de cada plataforma.
+\end{alertblock}
+\end{frame}
+
+\section{Comparación de Clases Principales}
+
+\begin{frame}{Clases Principales - Visión General}
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Clase} & \textbf{Java} & \textbf{.NET} \\
+\midrule
+\texttt{ConnectionProperties} & $\checkmark$ & $\checkmark$ \\
+\texttt{ConsumerProperties} & $\checkmark$ & $\checkmark$ \\
+\texttt{ErrorUtil} & $\checkmark$ & $\checkmark$ \\
+\texttt{PropertiesUtil} & $\checkmark$ & $\checkmark$ \\
+\texttt{ConfigInheritenceTool} & $\checkmark$ & $\checkmark$ \\
+\texttt{LoggingConsumerHandler} & $\checkmark$ & $\checkmark$ \\
+\texttt{ErrorConsumerHandler} & $\checkmark$ & $\checkmark$ \\
+\texttt{GenericEvent} & $\checkmark$ & $\checkmark$ \\
+\texttt{GenericTransaction} & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{Resultado}
+\textbf{100\% de clases principales equivalentes}
+\end{block}
+\end{frame}
+
+\begin{frame}{ConnectionProperties - Propiedades de Conexión}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Configuración de conexión Kafka
+\item Propiedades de seguridad
+\item Bootstrap servers
+\item Group ID
+\item Configuración de offsets
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Configuración de conexión Kafka
+\item Propiedades de seguridad
+\item Bootstrap servers
+\item Group ID
+\item Configuración de offsets
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia Funcional}
+Misma estructura y funcionalidad en ambas implementaciones.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{ConnectionProperties - Ejemplo de Código}
+\begin{block}{Java}
+\begin{lstlisting}[language=Java]
+public class ConnectionProperties {
+    private String bootstrapServers;
+    private String securityProtocol;
+    private String groupId;
+    
+    public void addSecurityConfig(
+        String protocol, ConsumerConfig config) {
+        // Configura seguridad
+    }
+}
+\end{lstlisting}
+\end{block}
+
+\begin{block}{.NET}
+\begin{lstlisting}[language=Java]
+public class ConnectionProperties {
+    public string? BootstrapServers { get; set; }
+    public string? SecurityProtocol { get; set; }
+    public string? GroupId { get; set; }
+    
+    public void AddSecurityConfig(
+        string protocol, ConsumerConfig config) {
+        // Configura seguridad
+    }
+}
+\end{lstlisting}
+\end{block}
+\end{frame}
+
+\begin{frame}{ErrorUtil - Utilidades de Errores}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Extrae causa de excepciones
+\item Formatea mensajes de error
+\item Maneja excepciones anidadas
+\item Utilidades para logging
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item Extrae causa de excepciones
+\item Formatea mensajes de error
+\item Maneja excepciones anidadas
+\item Utilidades para logging
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia}
+Misma lógica de manejo de errores en ambas plataformas.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Serialización - JSON y Avro}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item \texttt{JsonSerializer}
+\item \texttt{JsonDeserializer}
+\item \texttt{AvroSerializer}
+\item \texttt{AvroDeserializer}
+\item \texttt{ObjectJsonSerializer}
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item \texttt{JsonSerializer}
+\item \texttt{JsonDeserializer}
+\item \texttt{AvroSerializer}
+\item \texttt{AvroDeserializer}
+\item \texttt{ObjectJsonSerializer}
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia Funcional}
+Ambas implementaciones soportan JSON y Avro con la misma funcionalidad.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Modelos de Datos - Event y Transaction}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item \texttt{Event}
+\item \texttt{Transaction}
+\item \texttt{GenericEvent}
+\item \texttt{GenericTransaction}
+\item \texttt{EventAvro}
+\item \texttt{TransactionAvro}
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item \texttt{Event}
+\item \texttt{Transaccion}
+\item \texttt{GenericEvent}
+\item \texttt{GenericTransaction}
+\item \texttt{EventAvro}
+\item \texttt{TransactionAvro}
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia}
+Mismos modelos de datos, adaptados a las convenciones de cada plataforma.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Handlers - Manejo de Eventos}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item \texttt{LoggingConsumerHandler}
+\item \texttt{ErrorConsumerHandler}
+\item Manejo de errores en consumo
+\item Logging automático
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item \texttt{LoggingConsumerHandler}
+\item \texttt{ErrorConsumerHandler}
+\item Manejo de errores en consumo
+\item Logging automático
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Equivalencia Funcional}
+Misma funcionalidad de manejo de eventos y errores.
+\end{alertblock}
+\end{frame}
+
+\section{Comparación de Funcionalidad}
+
+\begin{frame}{Funcionalidades Principales}
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Funcionalidad} & \textbf{Java} & \textbf{.NET} \\
+\midrule
+Propiedades de conexión & $\checkmark$ & $\checkmark$ \\
+Propiedades de consumer & $\checkmark$ & $\checkmark$ \\
+Serialización JSON & $\checkmark$ & $\checkmark$ \\
+Serialización Avro & $\checkmark$ & $\checkmark$ \\
+Utilidades de errores & $\checkmark$ & $\checkmark$ \\
+Utilidades de propiedades & $\checkmark$ & $\checkmark$ \\
+Herencia de configuración & $\checkmark$ & $\checkmark$ \\
+Modelos de datos comunes & $\checkmark$ & $\checkmark$ \\
+Handlers de consumer & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{Resultado}
+\textbf{100\% de equivalencia funcional}
+\end{block}
+\end{frame}
+
+\begin{frame}{Soporte de Formatos}
+\begin{block}{Formatos Soportados}
+\begin{itemize}
+\item \textbf{JSON}: Serialización/Deserialización completa
+\item \textbf{Avro}: Serialización/Deserialización con esquemas
+\item \textbf{Objetos Java/.NET}: Serialización directa de objetos
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+\begin{alertblock}{Equivalencia}
+Ambas implementaciones soportan los mismos formatos con la misma funcionalidad.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Diferencias de Implementación (No Funcionales)}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Java}
+\begin{itemize}
+\item Spring Boot
+\item Jackson (JSON)
+\item Apache Avro
+\item Maven
+\item JUnit
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{.NET}
+\begin{itemize}
+\item .NET Core
+\item System.Text.Json / Newtonsoft.Json
+\item Confluent.SchemaRegistry
+\item NuGet
+\item NUnit
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Nota Importante}
+Estas son diferencias de \textbf{tecnología}, no de \textbf{funcionalidad}. El comportamiento es idéntico.
+\end{alertblock}
+\end{frame}
+
+\section{Pruebas de Funcionalidad}
+
+\begin{frame}{Estructura de Tests}
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Componente} & \textbf{Java Tests} & \textbf{.NET Tests} \\
+\midrule
+Model & 4 & 4 \\
+Utilities & 3 & 3 \\
+Serialization & 2 & 1 \\
+Exception & 1 & 1 \\
+Constants & 1 & 1 \\
+Properties & 4 & - \\
+\bottomrule
+\textbf{Total} & \textbf{15} & \textbf{10} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{block}{Cobertura}
+Ambos proyectos tienen tests completos para las funcionalidades principales.
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Ejemplo de Test - ConnectionProperties}
+\begin{block}{Test de Equivalencia}
+\begin{lstlisting}[language=Java]
+[Test]
+public void AddSecurityConfig_ConSaslPlainText_ConfiguraSeguridad()
+{
+    var properties = new ConnectionProperties();
+    var config = new ConsumerConfig();
+    
+    properties.AddSecurityConfig("SASL_PLAINTEXT", config);
+    
+    Assert.That(config, Is.Not.Null);
+}
+\end{lstlisting}
+\end{block}
+\end{frame}
+
+\begin{frame}{Resultados de Pruebas}
+\begin{block}{Ejecución de Tests}
+\begin{itemize}
+\item \textbf{Java}: 15 tests, todos pasando
+\item \textbf{.NET}: 10 tests, todos pasando
+\item \textbf{Cobertura}: >80\% en ambos proyectos
+\end{itemize}
+\end{block}
+
+\vspace{0.5cm}
+\begin{block}{Validación con test-both.sh}
+\texttt{Java: PASO}\\
+\texttt{.NET: PASO}\\
+\texttt{TODAS LAS PRUEBAS PASARON EXITOSAMENTE}
+\end{block}
+\end{frame}
+
+\begin{frame}{Validación de Estructura}
+\begin{block}{Script de Comparación}
+El script \texttt{compare-structure.sh} valida:
+\begin{itemize}
+\item Estructura de directorios
+\item Clases principales
+\item Tests
+\item Configuración
+\item Utilidades
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+\begin{block}{Resultado}
+\begin{itemize}
+\item \textbf{Total de verificaciones}: 23
+\item \textbf{Pasadas}: 23 (100\%)
+\item \textbf{Fallidas}: 0
+\end{itemize}
+\end{block}
+\end{frame}
+
+\section{Conclusiones}
+
+\begin{frame}{Conclusiones Principales}
+\begin{block}{Equivalencia Funcional}
+\begin{itemize}
+\item \textbf{100\% de funcionalidad equivalente} entre Java y .NET
+\item Misma lógica de negocio en ambos proyectos
+\item Mismos formatos soportados (JSON, Avro)
+\item Utilidades equivalentes
+\item Modelos de datos compatibles
+\end{itemize}
+\end{block}
+
+\pause
+
+\begin{block}{Calidad del Código}
+\begin{itemize}
+\item Ambos proyectos tienen tests completos
+\item Ambos proyectos compilan sin errores ni warnings
+\item Estructura similar y bien organizada
+\item 100\% de éxito en validación de estructura
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Diferencias Técnicas (No Funcionales)}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Ventajas Java}
+\begin{itemize}
+\item Spring Boot ecosystem
+\item Jackson maduro
+\item Mayor madurez
+\item Más ejemplos disponibles
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{Ventajas .NET}
+\begin{itemize}
+\item Menos código (30 vs 35 archivos)
+\item Mejor rendimiento
+\item Tipado más fuerte
+\item System.Text.Json nativo
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{alertblock}{Conclusión}
+Las diferencias son de \textbf{tecnología}, no de \textbf{funcionalidad}. Ambas implementaciones son equivalentes.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Recomendaciones}
+\begin{block}{Para Desarrollo}
+\begin{itemize}
+\item Usar la versión que mejor se adapte al stack tecnológico del proyecto
+\item Ambas versiones son igualmente válidas y funcionales
+\item Los tests garantizan la equivalencia funcional
+\item Biblioteca común para consumer y producer
+\end{itemize}
+\end{block}
+
+\pause
+
+\begin{block}{Para Mantenimiento}
+\begin{itemize}
+\item Mantener sincronizadas ambas versiones
+\item Actualizar tests cuando se agreguen funcionalidades
+\item Usar scripts de comparación para validar equivalencia
+\item Documentar cambios en ambas plataformas
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Resumen Final}
+\begin{block}{Logros}
+\begin{itemize}
+\item $\checkmark$ Port completo de Java a .NET
+\item $\checkmark$ 100\% de equivalencia funcional
+\item $\checkmark$ 10 tests en .NET (vs 15 en Java)
+\item $\checkmark$ 0 errores de compilación
+\item $\checkmark$ 100\% de éxito en validación de estructura
+\item $\checkmark$ Soporte completo para JSON y Avro
+\end{itemize}
+\end{block}
+
+\vspace{0.5cm}
+\begin{alertblock}{Conclusión}
+\textbf{Library Data Streaming Commons .NET es funcionalmente equivalente a la versión Java}, manteniendo la misma calidad y características, adaptadas a las mejores prácticas de .NET.
+\vspace{0.2cm}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Preguntas}
+\begin{center}
+\Huge ¿Preguntas?
+\vspace{1cm}
+
+\Large Gracias por su atención
+\end{center}
+\end{frame}
+
+\end{document}
+

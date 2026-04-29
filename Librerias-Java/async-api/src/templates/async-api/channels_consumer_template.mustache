@@ -1,0 +1,20 @@
+  {{#topics}}
+  {{topic_full_name}}:
+    address: {{topic_full_name}}
+    messages:
+      {{#operations}}
+      {{.}}.message:
+        $ref: '#/components/messages/{{topic_schema_name}}'
+      {{/operations}}
+    servers:
+    {{#environments}}
+    - $ref: '#/servers/{{name}}'
+    {{/environments}}
+    {{#perTopic}}
+    bindings:
+      kafka:
+        partitions: {{partitions}}
+        replicas: {{replicas}}
+    {{/perTopic}}
+    x-messageCompatibility: FORWARD
+  {{/topics}}

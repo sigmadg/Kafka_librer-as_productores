@@ -1,0 +1,101 @@
+package com.gs.ftt.cipher.algorithms.rsa;
+
+import com.gs.ftt.cipher.algorithms.rsa.ecb.RsaEcbCipher;
+
+import com.gs.ftt.cipher.exception.CryptoException;
+import lombok.extern.slf4j.Slf4j;
+
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import javax.crypto.Cipher;
+import java.util.ArrayList;
+
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+@Slf4j
+@ExtendWith(MockitoExtension.class)
+public class RsaCbaCipherTest {
+
+  private String llavePublica = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LP2v58uVw7iH/bYFSZnl8HOy3VBM1u" +
+      "+/GFOuwBnMT" +
+      "KoZ/B3s8RQPDB+YTVM9TpIuMe9QasmrcaVp3DLa2ekVsTKSqPvMrLsvsorY8dESX1IqinSWjX7NCLZjf+pDK2FV81UfFdalInwh" +
+      "8RJUkh+ekScdfmz3noLyvK8gHPCTlVvdf6drWDZzTYttjy2wsN2shIpgZ6PTWy4s1213SRJPvXa98MV3O3XYEqHAlCL6kUo0uSL" +
+      "iLr0TUqcByRbC/z8N8CdrRmX5YBk/C3ll1oJG9c5xGw36y6IfXz3IGaUwxiOct/5QXUxWdNqieRjmOZ9OH1V169qpVFudnpAUYYGZQIDAQAB";
+
+  private String llavePrivada = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDYs/a" +
+      "/ny5XDuIf9tgVJmeXwc7LdUEzW778YU67AGcxMqhn8HezxFA8MH5hNUz1Oki4x71BqyatxpWncMtrZ6RWxMpKo+8ysuy+yitjx0RJfUiqKd" +
+      "JaNfs0ItmN/6kMrYVXzVR8V1qUifCHxElSSH56RJx1+bPeegvK8ryAc8JOVW91/p2tYNnNNi22PLbCw3ayEimBno9NbLizXbXdJEk+9dr" +
+      "3wxXc7ddgSocCUIvqRSjS5IuIuvRNSpwHJFsL/Pw3wJ2tGZflgGT8LeWXWgkb1znEbDfrLoh9fPcgZpTDGI5y3/lBdTFZ02qJ5GOY5n0" +
+      "4fVXXr2qlUW52ekBRhgZlAgMBAAECggEAFbNBzpMPZibmpHpIzadkoMkG3w9tGcpCcA4DfwztiHrw68WkCwOp4Dkf8raOcBEn1p8j19" +
+      "defnDgLB4KtMTya0D2G+7aJWrO89UVbr612yEZXXbmKmP09ZXW0NYs9MjMjUwRvYjW2ICOrl3M1NlPFwnXXCYG6cyxcR+JGljdOJA89" +
+      "A6cyg4JeJ6YtnGV1EgoGVleWBk5ILumY1F9x6kQ8MUY2+eyroNwvSk6Puk90JmUk3YS8aqE6VAzUicOlb93a8xdBO6uASTFgMj0MbP7Id" +
+      "HObjMtN+ie51hWlDBN5upSWh3WQcXNtDFAKB8RqjtsvG/UuM/ScH6VJUC8bI7eGQKBgQDwj3qPdQc9h8IbOfsCW24Y8Hzs0nbreH3tah4YH" +
+      "pd1xNf/Wu22vcUcskKcnhsnmdLAqvn6y2mKjA+5KxgRL77UTMHa+6WXSgdcsPuk1qtuxKI1B2Y+ja/Q+nleZnYbXWHTSdaAD74EL3Fxy6C" +
+      "FjViLepLLxRQCE6NfvR+6PjatWQKBgQDmnH7anZ8mp+0y3seC2V+/PK8QBXKfxFLzxxfX+jgJxdlpyX7Wrs+p/XtakDrJIIAXgVObpIUk" +
+      "/Xu7VySDU6d2Fug4ktzyOuDMPRi5FhpR/Q/ahYy7BG0pKbwWi7MrZuUSbHb70W58YZwv8dCvWbuavWWOBEUX6FhcdDdrWmuD7QKBgAlYa" +
+      "Zh9IWTgi0fnfrretm49mXzRyFDpg2rfvn+NYLDwjrua2rVItgmhWzkeY0usjCVz/vYhRN5fBpVY+TxhsHYq7TUGpa408AhHz97dgBdziC" +
+      "GrQeuYMYZa1LA4Jsp1XEGLEswy0Fz1QuD62ieWECSLBHzqERbrkGM9w6fGlvUxAoGBAJHjpwy+cpSN360y6pyIz923kjhceetA1AmMhjU" +
+      "IArOMCsK1yhwecxljVsowPEBI4z/7fN0V83U3NzOJKXw7S9GVJEvF/Sjwvo32iNFufjAoHANuQV1+q2BDGs5YinyGl5xUKeGc2Hyvc5OR" +
+      "Myf7aIe4EasKYHuDbYLvsq+jgCjxAoGAd53SeIz/KdEEyNjgVLeZTzDG2dfCcjeQvpGZWPPA22CFY/qoSJeOy+xW3/Eq7ZoED7HCcglfCW" +
+      "SGAqrqxG/Nj/4oLudyhey9b6MktwAVIEvqmCatHMxMM+3dGRJs2b/TLmUxRKGmPW0aTdp3LVRk2aMEBKRLmQ4L4Fzs3wRwNYY=";
+
+
+
+  @Test
+  void testBadCryptoMode(){
+    Assertions.assertThatExceptionOfType(CryptoException.class)
+        .isThrownBy(()->new RsaCipherTool(llavePrivada, -1));
+  }
+
+  @Test
+  void testConcurrencia(){
+    RsaEcbCipher cipher = new RsaEcbCipher(llavePublica, Cipher.ENCRYPT_MODE);
+
+    List<Thread> threads = new ArrayList<>();
+
+    for (int i = 0; i < 1000; i++) {
+      threads.add(new Thread(() -> cipher.apply("ESTO ES UNA PRUBA")));
+    }
+
+    for (int i = 0; i < 1000; i++) {
+      threads.get(i).start();
+    }
+
+
+  }
+
+  @Test
+  void pruebaTestConcurrencia() throws InterruptedException {
+    RsaEcbCipher cipher = new RsaEcbCipher(llavePublica, Cipher.ENCRYPT_MODE);
+
+
+    ExecutorService executorService = Executors.newFixedThreadPool(5);
+
+
+    List<Callable<Object>> callableTasks = new ArrayList<>();
+    for(int i = 0; i < 100; i++){
+      callableTasks.add(
+          Executors.callable(new Runnable() {
+            @Override
+            public void run() {
+              cipher.apply("Prueba");
+            }
+          })
+      );
+    }
+
+    List<Future<Object>> futures = executorService.invokeAll(callableTasks);
+
+    executorService.shutdown();
+
+
+  }
+
+}

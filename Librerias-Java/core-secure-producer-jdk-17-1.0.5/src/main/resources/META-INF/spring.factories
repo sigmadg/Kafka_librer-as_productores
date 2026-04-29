@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.gs.ftt.producer.configuration.BeanRegistryConfig, com.gs.ftt.producer.configuration.ProducerServicePostProcessor
+
+

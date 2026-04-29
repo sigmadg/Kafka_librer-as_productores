@@ -1,0 +1,236 @@
+{
+	"info": {
+		"name": "Async-API Specs Generator - Flujo Completo",
+		"description": "Colección completa de Postman para el servicio async-api. Incluye todos los endpoints del flujo: Health Check, Generación de AsyncAPI, Generación de Adaptadores y Testing.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "async-api-collection"
+	},
+	"item": [
+		{
+			"name": "1. Health Check",
+			"item": [
+				{
+					"name": "Health Check - Actuator",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/actuator/health",
+							"host": ["{{base_url}}"],
+							"path": ["actuator", "health"]
+						},
+						"description": "Endpoint de health check usando la ruta /actuator/health"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check - Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/status",
+							"host": ["{{base_url}}"],
+							"path": ["status"]
+						},
+						"description": "Endpoint de health check usando la ruta /status"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para verificar el estado del servicio"
+		},
+		{
+			"name": "2. Generar AsyncAPI",
+			"item": [
+				{
+					"name": "Generar AsyncAPI - Producer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-idioma",
+								"value": "es",
+								"type": "text",
+								"description": "Idioma para las traducciones (es o en)"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"unidad\": \"DEMO\",\n  \"dominio\": \"TEST\",\n  \"version\": \"1\",\n  \"descripcion\": \"Ejemplo de contrato AsyncAPI para producer\",\n  \"numeroParticiones\": 1,\n  \"numeroReplicas\": 1,\n  \"idCliente\": \"DEMO-CLIENT-001\",\n  \"tipoAsyncApi\": \"producer\",\n  \"tipoEsquema\": \"AVRO\",\n  \"ambientes\": [\n    {\n      \"nombre\": \"LOCAL\",\n      \"nombreCorto\": \"LOCAL\",\n      \"descripcion\": \"Entorno local de desarrollo\",\n      \"host\": \"localhost:9092\",\n      \"numeroBrokers\": 1,\n      \"replicas\": 1,\n      \"particiones\": 1,\n      \"esquemaSeguridad\": \"plaintext\",\n      \"certificatesFormat\": null\n    }\n  ],\n  \"topicos\": [\n    {\n      \"nombre\": \"DEMO\",\n      \"unit\": \"DEMO\",\n      \"domain\": \"TEST\",\n      \"version\": 1,\n      \"accion\": \"add\",\n      \"particionTopico\": false,\n      \"numeroReplicas\": 1,\n      \"numeroParticiones\": 1,\n      \"compression\": \"gzip\",\n      \"payloadOperacion\": \"{\\\"messageId\\\":\\\"123\\\",\\\"message\\\":\\\"Hello World\\\",\\\"timestamp\\\":\\\"2024-01-01T00:00:00Z\\\"}\",\n      \"propiedades\": [\n        {\n          \"nombre\": \"messageId\",\n          \"descripcion\": \"Identificador único del mensaje\",\n          \"requerido\": true,\n          \"encriptado\": false,\n          \"tipoEncriptado\": \"NINGUNO\"\n        },\n        {\n          \"nombre\": \"message\",\n          \"descripcion\": \"Contenido del mensaje\",\n          \"requerido\": true,\n          \"encriptado\": false,\n          \"tipoEncriptado\": \"NINGUNO\"\n        },\n        {\n          \"nombre\": \"timestamp\",\n          \"descripcion\": \"Fecha y hora del mensaje\",\n          \"requerido\": true,\n          \"encriptado\": false,\n          \"tipoEncriptado\": \"NINGUNO\"\n        }\n      ]\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/async-apis",
+							"host": ["{{base_url}}"],
+							"path": ["async-apis"]
+						},
+						"description": "Genera un contrato AsyncAPI YAML para un producer. El archivo se sube a S3 y se devuelve un link de descarga."
+					},
+					"response": []
+				},
+				{
+					"name": "Generar AsyncAPI - Consumer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-idioma",
+								"value": "es",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"unidad\": \"DEMO\",\n  \"dominio\": \"TEST\",\n  \"version\": \"1\",\n  \"descripcion\": \"Ejemplo de contrato AsyncAPI para consumer\",\n  \"numeroParticiones\": 1,\n  \"numeroReplicas\": 1,\n  \"idCliente\": \"DEMO-CLIENT-001\",\n  \"tipoAsyncApi\": \"consumer\",\n  \"tipoEsquema\": \"AVRO\",\n  \"ambientes\": [\n    {\n      \"nombre\": \"LOCAL\",\n      \"nombreCorto\": \"LOCAL\",\n      \"descripcion\": \"Entorno local de desarrollo\",\n      \"host\": \"localhost:9092\",\n      \"numeroBrokers\": 1,\n      \"replicas\": 1,\n      \"particiones\": 1,\n      \"esquemaSeguridad\": \"plaintext\",\n      \"certificatesFormat\": null\n    }\n  ],\n  \"topicos\": [\n    {\n      \"nombre\": \"DEMO\",\n      \"unit\": \"DEMO\",\n      \"domain\": \"TEST\",\n      \"version\": 1,\n      \"accion\": \"read\",\n      \"particionTopico\": false,\n      \"numeroReplicas\": 1,\n      \"numeroParticiones\": 1,\n      \"compression\": \"gzip\",\n      \"payloadOperacion\": \"{\\\"messageId\\\":\\\"123\\\",\\\"message\\\":\\\"Hello World\\\",\\\"timestamp\\\":\\\"2024-01-01T00:00:00Z\\\"}\",\n      \"propiedades\": [\n        {\n          \"nombre\": \"messageId\",\n          \"descripcion\": \"Identificador único del mensaje\",\n          \"requerido\": true,\n          \"encriptado\": false,\n          \"tipoEncriptado\": \"NINGUNO\"\n        },\n        {\n          \"nombre\": \"message\",\n          \"descripcion\": \"Contenido del mensaje\",\n          \"requerido\": true,\n          \"encriptado\": false,\n          \"tipoEncriptado\": \"NINGUNO\"\n        },\n        {\n          \"nombre\": \"timestamp\",\n          \"descripcion\": \"Fecha y hora del mensaje\",\n          \"requerido\": true,\n          \"encriptado\": false,\n          \"tipoEncriptado\": \"NINGUNO\"\n        }\n      ]\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/async-apis",
+							"host": ["{{base_url}}"],
+							"path": ["async-apis"]
+						},
+						"description": "Genera un contrato AsyncAPI YAML para un consumer. El archivo se sube a S3 y se devuelve un link de descarga."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para generar contratos AsyncAPI YAML. El resultado se sube a S3 y se devuelve un link de descarga."
+		},
+		{
+			"name": "3. Generar Adaptadores",
+			"item": [
+				{
+					"name": "Generar Adaptador - Producer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-idioma",
+								"value": "es",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"asyncApiData\": {\n    \"unidad\": \"DEMO\",\n    \"dominio\": \"TEST\",\n    \"version\": \"1\",\n    \"descripcion\": \"Ejemplo de adaptador producer\",\n    \"numeroParticiones\": 1,\n    \"numeroReplicas\": 1,\n    \"idCliente\": \"DEMO-CLIENT-001\",\n    \"tipoAsyncApi\": \"producer\",\n    \"tipoEsquema\": \"AVRO\",\n    \"ambientes\": [\n      {\n        \"nombre\": \"LOCAL\",\n        \"nombreCorto\": \"LOCAL\",\n        \"descripcion\": \"Entorno local de desarrollo\",\n        \"host\": \"localhost:9092\",\n        \"numeroBrokers\": 1,\n        \"replicas\": 1,\n        \"particiones\": 1,\n        \"esquemaSeguridad\": \"plaintext\",\n        \"certificatesFormat\": null\n      }\n    ],\n    \"topicos\": [\n      {\n        \"nombre\": \"DEMO\",\n        \"unit\": \"DEMO\",\n        \"domain\": \"TEST\",\n        \"version\": 1,\n        \"accion\": \"add\",\n        \"particionTopico\": false,\n        \"numeroReplicas\": 1,\n        \"numeroParticiones\": 1,\n        \"compression\": \"gzip\",\n        \"payloadOperacion\": \"{\\\"messageId\\\":\\\"123\\\",\\\"message\\\":\\\"Hello World\\\",\\\"timestamp\\\":\\\"2024-01-01T00:00:00Z\\\"}\",\n        \"propiedades\": [\n          {\n            \"nombre\": \"messageId\",\n            \"descripcion\": \"Identificador único del mensaje\",\n            \"requerido\": true,\n            \"encriptado\": false,\n            \"tipoEncriptado\": \"NINGUNO\"\n          },\n          {\n            \"nombre\": \"message\",\n            \"descripcion\": \"Contenido del mensaje\",\n            \"requerido\": true,\n            \"encriptado\": false,\n            \"tipoEncriptado\": \"NINGUNO\"\n          },\n          {\n            \"nombre\": \"timestamp\",\n            \"descripcion\": \"Fecha y hora del mensaje\",\n            \"requerido\": true,\n            \"encriptado\": false,\n            \"tipoEncriptado\": \"NINGUNO\"\n          }\n        ]\n      }\n    ]\n  },\n  \"environment\": \"LOCAL\",\n  \"host\": \"localhost:9092\",\n  \"jdk\": \"17\",\n  \"springVersion\": \"3.0.0\",\n  \"adapterVersion\": \"1.0.0\",\n  \"libraryVersion\": \"1.0.0\",\n  \"domain\": \"TEST\",\n  \"unit\": \"DEMO\",\n  \"offline\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/generate-adapter",
+							"host": ["{{base_url}}"],
+							"path": ["generate-adapter"]
+						},
+						"description": "Genera el AsyncAPI YAML + Librería Java Producer + Event Environment + Installer. Devuelve un link de descarga del instalador ZIP."
+					},
+					"response": []
+				},
+				{
+					"name": "Generar Adaptador - Consumer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-idioma",
+								"value": "es",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"asyncApiData\": {\n    \"unidad\": \"DEMO\",\n    \"dominio\": \"TEST\",\n    \"version\": \"1\",\n    \"descripcion\": \"Ejemplo de adaptador consumer\",\n    \"numeroParticiones\": 1,\n    \"numeroReplicas\": 1,\n    \"idCliente\": \"DEMO-CLIENT-001\",\n    \"tipoAsyncApi\": \"consumer\",\n    \"tipoEsquema\": \"AVRO\",\n    \"ambientes\": [\n      {\n        \"nombre\": \"LOCAL\",\n        \"nombreCorto\": \"LOCAL\",\n        \"descripcion\": \"Entorno local de desarrollo\",\n        \"host\": \"localhost:9092\",\n        \"numeroBrokers\": 1,\n        \"replicas\": 1,\n        \"particiones\": 1,\n        \"esquemaSeguridad\": \"plaintext\",\n        \"certificatesFormat\": null\n      }\n    ],\n    \"topicos\": [\n      {\n        \"nombre\": \"DEMO\",\n        \"unit\": \"DEMO\",\n        \"domain\": \"TEST\",\n        \"version\": 1,\n        \"accion\": \"read\",\n        \"particionTopico\": false,\n        \"numeroReplicas\": 1,\n        \"numeroParticiones\": 1,\n        \"compression\": \"gzip\",\n        \"payloadOperacion\": \"{\\\"messageId\\\":\\\"123\\\",\\\"message\\\":\\\"Hello World\\\",\\\"timestamp\\\":\\\"2024-01-01T00:00:00Z\\\"}\",\n        \"propiedades\": [\n          {\n            \"nombre\": \"messageId\",\n            \"descripcion\": \"Identificador único del mensaje\",\n            \"requerido\": true,\n            \"encriptado\": false,\n            \"tipoEncriptado\": \"NINGUNO\"\n          },\n          {\n            \"nombre\": \"message\",\n            \"descripcion\": \"Contenido del mensaje\",\n            \"requerido\": true,\n            \"encriptado\": false,\n            \"tipoEncriptado\": \"NINGUNO\"\n          },\n          {\n            \"nombre\": \"timestamp\",\n            \"descripcion\": \"Fecha y hora del mensaje\",\n            \"requerido\": true,\n            \"encriptado\": false,\n            \"tipoEncriptado\": \"NINGUNO\"\n          }\n        ]\n      }\n    ]\n  },\n  \"environment\": \"LOCAL\",\n  \"host\": \"localhost:9092\",\n  \"jdk\": \"17\",\n  \"springVersion\": \"3.0.0\",\n  \"adapterVersion\": \"1.0.0\",\n  \"libraryVersion\": \"1.0.0\",\n  \"domain\": \"TEST\",\n  \"unit\": \"DEMO\",\n  \"offline\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/generate-adapter",
+							"host": ["{{base_url}}"],
+							"path": ["generate-adapter"]
+						},
+						"description": "Genera el AsyncAPI YAML + Librería Java Consumer + Event Environment + Installer. Devuelve un link de descarga del instalador ZIP."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para generar adaptadores Java/Spring Boot completos. Incluye: AsyncAPI YAML, Event Environment, Librería Producer/Consumer y Installer."
+		},
+		{
+			"name": "4. Testing",
+			"item": [
+				{
+					"name": "Send Mock Message",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"topic\": \"TP-DEMO-TEST-V1-DEMO-ADD\",\n  \"environment\": \"LOCAL\",\n  \"event\": {\n    \"transaction\": {\n      \"id\": \"123\",\n      \"fechaHora\": \"2024-01-01T00:00:00Z\",\n      \"nombre\": \"Test Transaction\",\n      \"accion\": \"add\",\n      \"fechaInicioProceso\": \"2024-01-01T00:00:00Z\",\n      \"fechaFinProceso\": \"2024-01-01T00:00:00Z\"\n    },\n    \"operation\": {\n      \"messageId\": \"123\",\n      \"message\": \"Hello World\",\n      \"timestamp\": \"2024-01-01T00:00:00Z\"\n    }\n  },\n  \"format\": \"AVRO\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/send-mock",
+							"host": ["{{base_url}}"],
+							"path": ["send-mock"]
+						},
+						"description": "Envía un mensaje de prueba a Kafka usando el producer. Requiere que Kafka esté corriendo."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para testing y envío de mensajes de prueba a Kafka"
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:9090/ftt/specs-generator/v1",
+			"type": "string"
+		}
+	]
+}
+

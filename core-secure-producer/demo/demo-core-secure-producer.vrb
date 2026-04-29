@@ -1,0 +1,18 @@
+\frametitle{Ejemplo de Test - Circuit Breaker}
+\begin{block}{Test de Equivalencia}
+\begin{lstlisting}[language=Java]
+[Test]
+public void ProducerCircuitBreaker_ConFallas_AbreCircuito()
+{
+    var config = new CircuitBreakerConfig();
+    var breaker = new ProducerCircuitBreaker(config);
+
+    // Simular fallos
+    for (int i = 0; i < 10; i++) {
+        breaker.Fail();
+    }
+
+    Assert.That(breaker.IsOpen(), Is.True);
+}
+\end{lstlisting}
+\end{block}

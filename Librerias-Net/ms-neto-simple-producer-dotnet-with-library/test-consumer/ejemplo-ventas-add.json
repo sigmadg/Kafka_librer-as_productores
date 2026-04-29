@@ -1,0 +1,47 @@
+{
+  "transaccion": {
+    "id": "41548017-7cde-4ab6-b352-7359c1c61248",
+    "fechaHora": "2024/09/1112:36:12",
+    "nombre": "NETO-PRUEBA-V1-VENTAS",
+    "accion": "ADD",
+    "fechaInicioProceso": "2024-01-15T11:16:29.584-UTC-6",
+    "fechaFinProceso": "2024-01-15T11:16:30.016-UTC-6"
+  },
+  "operacion": {
+    "idVenta": "202508271949558000",
+    "idConciliacion": "202508271949558000",
+    "idTipoOperacion": 9,
+    "idTienda": 2384,
+    "idIndicadorOperacion": 1,
+    "numeroEmpleadoAutorizador": "1080954",
+    "numeroEmpleadoCajero": "10090925",
+    "fueraDeLinea": true,
+    "fechaOperacion": "10/10/2025",
+    "fechaRegistroCentral": "14/10/2025",
+    "montoTotalVenta": "500.26",
+    "ipTerminal": "192.168.1.100|CAJA(3)",
+    "pagos": [
+      {
+        "idTipo": 1,
+        "monto": "550.22",
+        "referencia": "a12255225fd85621115155gs11",
+        "numeroVales": 0,
+        "importeRecibido": "600"
+      }
+    ],
+    "articulos": [
+      {
+        "id": "77752246355335",
+        "idTipoDescuento": 1,
+        "codigoBarras": "7501055321234",
+        "cantidad": 2,
+        "costo": "15",
+        "ieps": "0",
+        "importeDescuento": "2",
+        "iva": "16",
+        "precio": "18"
+      }
+    ]
+  }
+}
+

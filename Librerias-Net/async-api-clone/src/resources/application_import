@@ -1,0 +1,5 @@
+.config.load_config
+.config_kafka.kafka_admin_config
+.config_kafka.secrets_util_config
+.config_kafka.secret_manager_client_config
+.config_kafka.registry_config

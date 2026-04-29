@@ -1,0 +1,30 @@
+using Gs.Ftt.Core.Secure.Consumer.Config;
+using Microsoft.Extensions.Logging;
+using {{ package }}.Models;
+
+namespace {{ package }}.Listeners;
+
+/// <summary>
+/// Listener for {{ bean_name }} topic.
+/// </summary>
+[CustomCustomerListenerKafka("{{ bean_name }}")]
+public class {{ bean_listener }}Listener
+{
+    private readonly ILogger<{{ bean_listener }}Listener> _logger;
+
+    public {{ bean_listener }}Listener(ILogger<{{ bean_listener }}Listener> logger)
+    {
+        _logger = logger;
+    }
+
+    /// <summary>
+    /// Handles messages from {{ bean_name }} topic.
+    /// </summary>
+    /// <param name="message">The message received from Kafka.</param>
+    public void HandleMessage({{ value_class }} message)
+    {
+        _logger.LogInformation("Received message: {Message}", message);
+        // TODO: Implement your business logic here
+    }
+}
+

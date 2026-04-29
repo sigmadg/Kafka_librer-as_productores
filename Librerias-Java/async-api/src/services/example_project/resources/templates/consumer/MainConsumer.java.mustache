@@ -1,0 +1,33 @@
+package {{package}};
+
+{{#beans}}
+import {{ listener-package }}.{{ bean-class-type }}Listener;
+import {{ bean-package }}.{{ bean-class-type }};
+{{/beans}}
+
+import com.gs.ftt.core.secure.consumer.config.Consumer;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import java.util.List;
+
+
+@Consumer
+@Slf4j
+public class MainConsumer {
+
+	public MainConsumer() {
+
+	}
+
+    {{#beans}}
+    @{{ bean-class-type }}Listener
+	public Boolean {{ bean-name-lower-cammel-case }}(List<ConsumerRecord<String, {{ bean-class-type }}>> messages) {
+		if(messages == null){
+			return Boolean.FALSE;
+		}
+		log.info("message successfully consumed: {}", messages);
+		return Boolean.TRUE;
+	}
+    {{/beans}}
+
+}

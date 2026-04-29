@@ -1,0 +1,16 @@
+{
+  "operation": {
+    "messageId": "msg-123-456",
+    "message": "{\"test\": \"data\", \"value\": 123}",
+    "timestamp": "2026-01-20T19:00:00Z"
+  },
+  "transaction": {
+    "id": "txn-789",
+    "fechaHora": "2026-01-20T19:00:00Z",
+    "nombre": "Test Transaction",
+    "accion": "ADD",
+    "fechaInicioProceso": "2026-01-20T19:00:00Z",
+    "fechaFinProceso": "2026-01-20T19:00:00Z"
+  }
+}
+

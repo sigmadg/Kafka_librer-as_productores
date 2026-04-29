@@ -1,0 +1,72 @@
+{
+	"info": {
+		"name": "Async-API Specs Generator",
+		"description": "Colección de Postman para el servicio async-api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9090/ftt/specs-generator/v1/actuator/health",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "9090",
+					"path": ["ftt", "specs-generator", "v1", "actuator", "health"]
+				}
+			}
+		},
+		{
+			"name": "Status",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9090/ftt/specs-generator/v1/status",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "9090",
+					"path": ["ftt", "specs-generator", "v1", "status"]
+				}
+			}
+		},
+		{
+			"name": "Generar AsyncAPI",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-idioma",
+						"value": "es",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"unidad\": \"DEMO\",\n  \"dominio\": \"TEST\",\n  \"version\": \"1\",\n  \"descripcion\": \"Ejemplo de contrato AsyncAPI para demostración\",\n  \"numeroParticiones\": 1,\n  \"numeroReplicas\": 1,\n  \"idCliente\": \"DEMO-CLIENT-001\",\n  \"tipoAsyncApi\": \"producer\",\n  \"tipoEsquema\": \"AVRO\",\n  \"ambientes\": [\n    {\n      \"nombre\": \"LOCAL\",\n      \"nombreCorto\": \"LOCAL\",\n      \"descripcion\": \"Entorno local de desarrollo\",\n      \"host\": \"localhost:9092\",\n      \"numeroBrokers\": 1,\n      \"replicas\": 1,\n      \"particiones\": 1,\n      \"esquemaSeguridad\": \"plaintext\",\n      \"certificatesFormat\": null\n    }\n  ],\n  \"topicos\": [\n    {\n      \"nombre\": \"DEMO\",\n      \"unit\": \"DEMO\",\n      \"domain\": \"TEST\",\n      \"version\": 1,\n      \"accion\": \"add\",\n      \"particionTopico\": false,\n      \"numeroReplicas\": 1,\n      \"numeroParticiones\": 1,\n      \"compression\": \"gzip\",\n      \"payloadOperacion\": \"{\\\"messageId\\\":\\\"123\\\",\\\"message\\\":\\\"Hello World\\\",\\\"timestamp\\\":\\\"2024-01-01T00:00:00Z\\\"}\",\n      \"propiedades\": [\n        {\n          \"nombre\": \"messageId\",\n          \"descripcion\": \"Identificador único del mensaje\",\n          \"requerido\": true,\n          \"encriptado\": false,\n          \"tipoEncriptado\": \"NINGUNO\"\n        },\n        {\n          \"nombre\": \"message\",\n          \"descripcion\": \"Contenido del mensaje\",\n          \"requerido\": true,\n          \"encriptado\": false,\n          \"tipoEncriptado\": \"NINGUNO\"\n        },\n        {\n          \"nombre\": \"timestamp\",\n          \"descripcion\": \"Fecha y hora del mensaje\",\n          \"requerido\": true,\n          \"encriptado\": false,\n          \"tipoEncriptado\": \"NINGUNO\"\n        }\n      ]\n    }\n  ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9090/ftt/specs-generator/v1/async-apis",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "9090",
+					"path": ["ftt", "specs-generator", "v1", "async-apis"]
+				}
+			}
+		}
+	]
+}
+

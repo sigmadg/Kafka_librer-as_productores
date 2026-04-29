@@ -1,0 +1,68 @@
+folders:
+  default_curl_output: /opt/adaptadores
+  default_installer_output: /opt/adaptadores
+  default_example_output: /opt/adaptadores
+  output: /opt/adaptadores
+  schemas: /opt/adaptadores
+  validator_templates: "./src/templates"
+  templates: ./src/templates
+  avroTemplatesEnPath: ./src/templates/avro/en/
+  avroTemplatesEsPath: ./src/templates/avro/es/
+  avroTemplatesBuilder: ./src/templates/avro/template-builder/
+kafka-config:
+  bootstrap.servers: 10.10.174.104:9092
+
+services:
+  microservice-schema-register:
+    host: http://10.10.174.104:8082
+    resource: /ut/avr/schema/infer/generar
+
+secret_name: "my-very-secret-secret"
+
+registry:
+  implementation: schema-registry
+  url: http://10.10.108.249:8081
+  basicAuth: V0FMNDNNVVZNM0VPM01NUTpPOURSWjQzeVdYSkp4dFJURlZVa21yUE5ERUc5Z0hNMXdVK25RK1kycUI3cE1VUmc2WVRBdEdZaHRTZFJlaWly
+  glue-registry: registry-dos
+files:
+  avroTools: ./avro-tools-1.12.0.jar
+  schemaTransaccionAvro: ./src/templates/avro/schemas/TransaccionAvro.avsc
+  schemaTransactionAvro: ./src/templates/avro/schemas/TransactionAvro.avsc
+comandExe: pwsh.exe
+parameters:
+  consumer:
+    globals:
+      - property-name: value-deserializer-class
+        property-value: "com.gs.ftt.streaming.common.serialization.AvroDeserializer"
+  producer:
+    globals:
+    - property-name: window-size
+      property-value: '10'
+    - property-name: threshold
+      property-value: '1'
+    - property-name: permitted-half-open-state
+      property-value: '1'
+    - property-name: minimum-number-of-calls
+      property-value: '1'
+    - property-name: open-state-duration
+      property-value: '60000'
+    - property-name: handler-class
+      property-value: com.gs.ftt.producer.utils.LoggingHandler
+    - property-name: initial-pool-size
+      property-value: '300'
+    - property-name: max-pool-size
+      property-value: '1000'
+    - property-name: queue-size
+      property-value: '300'
+    beans: []
+web:
+  basepath: /ftt/specs-generator/v3
+
+
+bucket:
+  host: http://10.10.174.104:7000
+  name: test-sergio-1028945
+  credentials:
+      user: minioadmin
+      pass: minioadmin
+

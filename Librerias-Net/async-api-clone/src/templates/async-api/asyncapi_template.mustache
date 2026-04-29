@@ -1,0 +1,20 @@
+asyncapi: 3.0.0
+info:
+  title: {{title}}
+  version: V{{version}}
+  description: {{description}}
+  license:
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+defaultContentType: {{contentType}}
+
+{{> servers_template }}
+
+channels:
+  {{> channels_template }}
+
+operations:
+  {{> operations_template }}
+
+components:
+  {{> components_template }}

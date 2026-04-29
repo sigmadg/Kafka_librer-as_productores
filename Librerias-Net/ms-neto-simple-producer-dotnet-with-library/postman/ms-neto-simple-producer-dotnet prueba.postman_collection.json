@@ -1,0 +1,191 @@
+{
+	"info": {
+		"_postman_id": "28ae6e09-6c88-4405-880c-deac876ea40a",
+		"name": "ms-neto-simple-producer-dotnet prueba",
+		"description": "Colección de Postman para el microservicio ms-neto-simple-producer-dotnet que usa la librería generada por async-api-clone",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "10545185"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "Health Check - API",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Health"
+							]
+						},
+						"description": "Endpoint de health check que devuelve el estado del servicio en formato JSON"
+					},
+					"response": []
+				},
+				{
+					"name": "Swagger UI",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/swagger",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"swagger"
+							]
+						},
+						"description": "Accede a la documentación Swagger de la API (devuelve HTML)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para verificar el estado del servicio"
+		},
+		{
+			"name": "Ventas Add",
+			"item": [
+				{
+					"name": "Enviar mensaje ventas-add",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"123\",\n  \"operacion\": {\n    \"tipo\": \"VENTA\",\n    \"fecha\": \"2024-01-01T00:00:00Z\",\n    \"descripcion\": \"Venta de ejemplo\"\n  },\n  \"datos\": {\n    \"monto\": 1000.00,\n    \"cliente\": \"Cliente Ejemplo\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Admin/ventas-add",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Admin",
+								"ventas-add"
+							]
+						},
+						"description": "Envía un mensaje de ventas-add a Kafka usando la librería generada por async-api-clone. El mensaje se envía al tópico configurado en appsettings.json (demo-add -> TP-DEMO-TEST-V1-DEMO-ADD)"
+					},
+					"response": []
+				},
+				{
+					"name": "Enviar mensaje ventas-add (ejemplo completo con transaccion y operacion)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"transaccion\": {\n    \"id\": \"41548017-7cde-4ab6-b352-7359c1c61248\",\n    \"fechaHora\": \"2024/09/1112:36:12\",\n    \"nombre\": \"NETO-TIENDAS-SION-CLOUD-V1-VENTAS\",\n    \"accion\": \"ADD\",\n    \"fechaInicioProceso\": \"2024-01-15T11:16:29.584-UTC-6\",\n    \"fechaFinProceso\": \"2024-01-15T11:16:30.016-UTC-6\"\n  },\n  \"operacion\": {\n    \"idVenta\": \"202508271949558000\",\n    \"idConciliacion\": \"202508271949558000\",\n    \"idTipoOperacion\": 9,\n    \"idTienda\": 2384,\n    \"idIndicadorOperacion\": 1,\n    \"numeroEmpleadoAutorizador\": \"1080954\",\n    \"numeroEmpleadoCajero\": \"10090925\",\n    \"fueraDeLinea\": true,\n    \"fechaOperacion\": \"10/10/2025\",\n    \"fechaRegistroCentral\": \"14/10/2025\",\n    \"montoTotalVenta\": \"500.26\",\n    \"ipTerminal\": \"192.168.1.100|CAJA(3)\",\n    \"pagos\": [\n      {\n        \"idTipo\": 1,\n        \"monto\": \"550.22\",\n        \"referencia\": \"a12255225fd85621115155gs11\",\n        \"numeroVales\": 0,\n        \"importeRecibido\": \"600\"\n      }\n    ],\n    \"articulos\": [\n      {\n        \"id\": \"77752246355335\",\n        \"idTipoDescuento\": 1,\n        \"codigoBarras\": \"7501055321234\",\n        \"cantidad\": 2,\n        \"costo\": \"15\",\n        \"ieps\": \"0\",\n        \"importeDescuento\": \"2\",\n        \"iva\": \"16\",\n        \"precio\": \"18\"\n      }\n    ]\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Admin/ventas-add",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Admin",
+								"ventas-add"
+							]
+						},
+						"description": "Ejemplo completo de un mensaje de ventas-add con transaccion y operacion completa (pagos y articulos)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para enviar mensajes de ventas-add a Kafka"
+		},
+		{
+			"name": "Async-API-Clone - Generar Adaptador",
+			"item": [
+				{
+					"name": "Generar adaptador producer demo-test",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-idioma",
+								"value": "es",
+								"description": "Idioma para mensajes de respuesta (es/en)",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"asyncApiData\": {\n    \"unidad\": \"demo\",\n    \"dominio\": \"test\",\n    \"version\": \"1\",\n    \"descripcion\": \"Adaptador producer para demo-test con modelo DemoAdd\",\n    \"numeroParticiones\": 1,\n    \"numeroReplicas\": 1,\n    \"idCliente\": \"demo-client\",\n    \"tipoAsyncApi\": \"producer\",\n    \"tipoEsquema\": \"AVRO\",\n    \"ambientes\": [\n      {\n        \"nombre\": \"local\",\n        \"nombreCorto\": \"local\",\n        \"descripcion\": \"Ambiente local de desarrollo\",\n        \"host\": \"localhost:9092\",\n        \"numeroBrokers\": 1,\n        \"replicas\": 1,\n        \"particiones\": 1,\n        \"esquemaSeguridad\": \"plaintext\",\n        \"certificatesFormat\": null\n      }\n    ],\n    \"topicos\": [\n      {\n        \"nombre\": \"DEMO\",\n        \"unit\": \"DEMO\",\n        \"domain\": \"TEST\",\n        \"version\": 1,\n        \"accion\": \"add\",\n        \"particionTopico\": false,\n        \"numeroReplicas\": 1,\n        \"numeroParticiones\": 1,\n        \"compression\": \"gzip\",\n        \"payloadOperacion\": \"{\\\"transaccion\\\":{\\\"id\\\":\\\"41548017-7cde-4ab6-b352-7359c1c61248\\\",\\\"fechaHora\\\":\\\"2024/09/1112:36:12\\\",\\\"nombre\\\":\\\"TP-DEMO-TEST-V1-DEMO-ADD\\\",\\\"accion\\\":\\\"ADD\\\",\\\"fechaInicioProceso\\\":\\\"2024-01-15T11:16:29.584-UTC-6\\\",\\\"fechaFinProceso\\\":\\\"2024-01-15T11:16:30.016-UTC-6\\\"},\\\"operacion\\\":{\\\"messageId\\\":\\\"123\\\",\\\"message\\\":\\\"Hello World\\\",\\\"timestamp\\\":\\\"2024-01-01T00:00:00Z\\\"}}\",\n        \"propiedades\": [\n          {\n            \"nombre\": \"transaccion\",\n            \"descripcion\": \"Información de la transacción\",\n            \"requerido\": true,\n            \"encriptado\": false,\n            \"tipoEncriptado\": \"NINGUNO\"\n          },\n          {\n            \"nombre\": \"operacion\",\n            \"descripcion\": \"Información de la operación\",\n            \"requerido\": true,\n            \"encriptado\": false,\n            \"tipoEncriptado\": \"NINGUNO\"\n          },\n          {\n            \"nombre\": \"operacion.messageId\",\n            \"descripcion\": \"Identificador único del mensaje\",\n            \"requerido\": true,\n            \"encriptado\": false,\n            \"tipoEncriptado\": \"NINGUNO\"\n          },\n          {\n            \"nombre\": \"operacion.message\",\n            \"descripcion\": \"Contenido del mensaje\",\n            \"requerido\": true,\n            \"encriptado\": false,\n            \"tipoEncriptado\": \"NINGUNO\"\n          },\n          {\n            \"nombre\": \"operacion.timestamp\",\n            \"descripcion\": \"Fecha y hora del mensaje\",\n            \"requerido\": true,\n            \"encriptado\": false,\n            \"tipoEncriptado\": \"NINGUNO\"\n          }\n        ]\n      }\n    ]\n  },\n  \"environment\": \"local\",\n  \"host\": \"localhost:9092\",\n  \"jdk\": \"17\",\n  \"springVersion\": \"3.0.0\",\n  \"adapterVersion\": \"0.0.1\",\n  \"libraryVersion\": \"0.0.1\",\n  \"domain\": \"test\",\n  \"unit\": \"demo\",\n  \"offline\": true,\n  \"debug\": false\n}\n\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{async_api_clone_url}}/ftt/specs-generator/v1/generate-adapter",
+							"host": [
+								"{{async_api_clone_url}}"
+							],
+							"path": [
+								"ftt",
+								"specs-generator",
+								"v1",
+								"generate-adapter"
+							]
+						},
+						"description": "Genera el adaptador del productor para demo-test usando async-api-clone. Este endpoint genera la librería con el modelo DemoAdd basado en el payloadOperacion proporcionado. El payloadOperacion contiene el JSON de ejemplo con transaccion y operacion completo."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para generar adaptadores usando async-api-clone"
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8090",
+			"type": "string"
+		},
+		{
+			"key": "async_api_clone_url",
+			"value": "http://localhost:9090",
+			"type": "string",
+			"description": "URL base del servicio async-api-clone (puerto 9090 por defecto)"
+		}
+	]
+}

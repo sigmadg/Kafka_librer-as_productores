@@ -1,0 +1,49 @@
+  messages:
+    {{#topics}}
+    {{topic_schema_name}}:
+      name: {{name}}
+      title: {{title}}
+      {{^isAvro}}
+      contentType: {{contentType}}
+      {{/isAvro}}
+      headers:
+        type: string
+        properties:
+          x-access-id:
+            type: string
+            description: {{translated_x_access_id}}
+
+      payload:
+        {{#isAvro}}
+        contentType: application/avro
+        schemaFormat: "application/vnd.apache.avro+json;version=1.9.0"
+        {{/isAvro}}
+        $ref: '#/components/schemas/{{topic_schema_name}}'
+    {{/topics}}
+
+  schemas:
+    {{#topics}}
+    {{topic_schema_name}}:
+    {{/topics}}
+
+  securitySchemes:
+    ssl:
+      type: X509
+      description: {{translated_ssl_auth_description}}
+    plaintext:
+      type: http
+      scheme: basic
+      description:  {{translated_plaintext_auth_description}}
+
+  operationTraits:
+    kafka-base-Traits:
+      bindings:
+        kafka:
+          clientId:
+            type: string
+            enum:
+            - {{client_id}}
+          groupId:
+            type: string
+            enum:
+            - GR-{{title}}

@@ -1,0 +1,19 @@
+{
+  "GlobalProducer": {
+    "Beans": {
+      "{{ bean_name }}": {
+        "Topic": "{{ topic }}",
+        "ValueClass": "{{ value_class }}",
+        "KeyClass": "System.String",
+        "KeySerializerClass": "",
+        "ValueSerializerClass": "",
+        "ErrorHandlerClass": "",
+        "SuccessHandlerClass": "",
+        "Retransmission": false,
+        "Immutable": false{{#bean-parameters}},
+        "{{property-name}}": "{{property-value}}"{{/bean-parameters}}
+      }
+    }
+  }
+}
+

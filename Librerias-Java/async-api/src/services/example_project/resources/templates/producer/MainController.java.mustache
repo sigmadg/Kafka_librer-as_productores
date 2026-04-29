@@ -1,0 +1,62 @@
+package {{package}};
+
+import com.gs.ftt.producer.SecureProducer;
+{{#beans}}
+import {{ bean-package }}.{{ bean-class-type }};
+{{/beans}}
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+import lombok.extern.slf4j.Slf4j;
+
+import java.util.UUID;
+
+@Slf4j
+@RestController
+public class MainController {
+
+    {{#beans}}
+    SecureProducer<String, {{bean-class-type}}> producer{{ bean-class-type }};
+    {{/beans}}
+
+
+	public MainController(
+            {{#beans}}
+
+            @Autowired(required = false)
+			@Qualifier("{{ bean-name }}")
+            {{#last}}
+			SecureProducer<String, {{ bean-class-type }}> producer{{ bean-class-type }}
+            {{/last}}
+            {{^last}}
+            SecureProducer<String, {{ bean-class-type }}> producer{{ bean-class-type }},
+            {{/last}}
+            {{/beans}}
+	){
+        {{#beans}}
+        this.producer{{ bean-class-type }} = producer{{ bean-class-type }};
+        {{/beans}}
+	}
+
+    {{#beans}}
+    @PostMapping("/{{ bean-name }}")
+	public ResponseEntity<String> {{ bean-name-lower-cammel-case }}(
+			@RequestBody
+			{{ bean-class-type }} message
+	) {
+		if(this.producer{{ bean-class-type }}!=null){
+			this.producer{{ bean-class-type }}.send(message);
+		}
+        else{
+            log.info("the secure producer wasn't injected {{ bean-name }}");
+        }
+
+		return ResponseEntity.ok("Operacion Exitosa " + UUID.randomUUID());
+	}
+    {{/beans}}
+
+
+}

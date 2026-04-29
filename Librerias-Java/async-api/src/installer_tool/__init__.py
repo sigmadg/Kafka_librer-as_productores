@@ -1,0 +1,1 @@
+from .installer_service import generate_installers

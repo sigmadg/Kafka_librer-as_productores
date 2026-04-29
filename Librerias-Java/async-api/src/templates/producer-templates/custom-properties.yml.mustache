@@ -1,0 +1,12 @@
+global-producer:
+  custom-properties:
+      - key: ssl.keystore.type
+        value: ${global-producer.ssl-keystore-type:PEM}
+      - key: ssl.keystore.certificate.chain
+        value: ${global-producer.ssl-keystore-certificate-chain:null}
+      - key: ssl.keystore.key
+        value: ${global-producer.ssl-keystore-key:null}
+      - key: ssl.truststore.type
+        value: ${global-producer.ssl-truststore-type:PEM}
+      - key: ssl.truststore.certificates
+        value: ${global-producer.ssl-truststore-certificates:null}

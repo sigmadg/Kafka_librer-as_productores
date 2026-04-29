@@ -1,0 +1,37 @@
+# .NET
+**/bin/
+**/obj/
+**/out/
+.vs/
+*.user
+*.suo
+*.cache
+
+# Java / Maven
+**/target/
+*.class
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Salidas y artefactos generados
+**/output/
+**/Output/
+*.nupkg
+
+# Binarios y paquetes grandes (descargas / releases locales)
+*.tgz
+*.zip
+*.7z
+avro-tools*.jar
+kafka_*.tgz
+
+# IDE / OS
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Version>{{ adapter_version }}</Version>
+    <Authors>GS FTT</Authors>
+    <Company>GS FTT</Company>
+    <Product>Library Producer {{ unidad_negocio }} {{ dominio }}</Product>
+    <Description>Secure Kafka Producer library for {{ unidad_negocio }}-{{ dominio }}</Description>
+    <PackageId>Gs.Ftt.Library.Producer.{{ unidad_negocio }}.{{ dominio }}</PackageId>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Confluent.Kafka" Version="2.5.3" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="NetEscapades.Configuration.Yaml" Version="2.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    {{#coresecureproducer_path}}
+    <ProjectReference Include="{{ coresecureproducer_path }}" Condition="Exists('{{ coresecureproducer_path }}')" />
+    {{/coresecureproducer_path}}
+    {{#librarylogcommons_path}}
+    <ProjectReference Include="{{ librarylogcommons_path }}" Condition="Exists('{{ librarylogcommons_path }}')" />
+    {{/librarylogcommons_path}}
+    {{#librarycipher_path}}
+    <ProjectReference Include="{{ librarycipher_path }}" Condition="Exists('{{ librarycipher_path }}')" />
+    {{/librarycipher_path}}
+  </ItemGroup>
+
+</Project>
+
